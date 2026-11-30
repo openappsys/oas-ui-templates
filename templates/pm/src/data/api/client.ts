@@ -342,6 +342,15 @@ export function createApiRepositories(options: ApiClientOptions = {}): Repositor
           ),
         ),
       ),
+    liveMyStats: (projectId, memberId) =>
+      live(async () => {
+        const body = await send<{ todo: number; overdue: number; doneThisWeek: number }>(
+          'GET',
+          '/api/my-stats',
+          buildQuery({ projectId, memberId }),
+        )
+        return body
+      }),
     liveSubProgress: (projectId) =>
       live(async () =>
         asItems<{ parentId: string; done: number; total: number }>(

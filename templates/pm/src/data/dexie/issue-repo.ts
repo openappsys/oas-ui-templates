@@ -529,6 +529,36 @@ export function createDexieIssueRepository(db: PMDatabase): IssueRepository {
       })
     },
 
+    liveMyStats(projectId: string, memberId: string) {
+      return fromLiveQuery(async () => {
+        // 个人行集（[assigneeId+status] 索引直取，一人量级小）——done 语义跟工作区
+        // 状态类别走（自定义完成态并入），逾期/本周完成为仪表盘「我的」卡口径
+        const states = await db.workflowStates.toArray()
+        const doneIds = new Set(states.filter((s) => s.category === 'done').map((s) => s.id))
+        const rows = await db.issues
+          .where('[assigneeId+status]')
+          .between([memberId, Dexie.minKey], [memberId, Dexie.maxKey])
+          .toArray()
+        const now = Date.now()
+        const weekAgo = now - 7 * 86_400_000
+        let todo = 0
+        let overdue = 0
+        let doneThisWeek = 0
+        for (const i of rows) {
+          if (!notDeleted(i)) continue
+          if (projectId !== ALL_PROJECTS && i.projectId !== projectId) continue
+          const isDone = doneIds.size > 0 ? doneIds.has(i.status) : i.status === 'done'
+          if (isDone) {
+            if (i.completedAt != null && i.completedAt >= weekAgo) doneThisWeek += 1
+            continue
+          }
+          if (i.status !== 'cancelled') todo += 1
+          if (i.dueAt != null && i.dueAt < now) overdue += 1
+        }
+        return { todo, overdue, doneThisWeek }
+      })
+    },
+
     /** 子任务进度：parentId 索引只遍历有父的行（小子集），聚合出每个父的 done/total */
     liveSubProgress(projectId: string) {
       return fromLiveQuery(async () => {

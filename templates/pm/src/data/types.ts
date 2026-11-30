@@ -130,6 +130,11 @@ export interface IssueRepository {
   liveAssignedTo(memberIds: string[]): Observable<Issue[]>
   listAll(limit: number): Promise<Issue[]>
   liveAssigneeWorkload(projectId: string): Observable<Array<{ memberId: string; count: number }>>
+  /** 个人统计（仪表盘「我的」卡）：待办类在办数 / 逾期数（未完成且 dueAt 已过）/ 本周完成数 */
+  liveMyStats(
+    projectId: string,
+    memberId: string,
+  ): Observable<{ todo: number; overdue: number; doneThisWeek: number }>
   liveSubProgress(
     projectId: string,
   ): Observable<Array<{ parentId: string; done: number; total: number }>>

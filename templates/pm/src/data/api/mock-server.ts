@@ -2005,6 +2005,30 @@ function worklogMinutes(store: MockStore, projectId: string) {
   return [...byMember.entries()].map(([memberId, minutes]) => ({ memberId, minutes }))
 }
 
+function myStats(store: MockStore, projectId: string, memberId: string) {
+  const allProjects = projectId === ALL_PROJECTS
+  const doneIds = new Set(
+    store.workflowStates.filter((s) => s.category === 'done').map((s) => s.id),
+  )
+  const now = Date.now()
+  const weekAgo = now - 7 * 86_400_000
+  let todo = 0
+  let overdue = 0
+  let doneThisWeek = 0
+  for (const i of store.issues) {
+    if (!notDeleted(i) || i.assigneeId !== memberId) continue
+    if (!allProjects && i.projectId !== projectId) continue
+    const isDone = doneIds.size > 0 ? doneIds.has(i.status) : i.status === 'done'
+    if (isDone) {
+      if (i.completedAt != null && i.completedAt >= weekAgo) doneThisWeek += 1
+      continue
+    }
+    if (i.status !== 'cancelled') todo += 1
+    if (i.dueAt != null && i.dueAt < now) overdue += 1
+  }
+  return { todo, overdue, doneThisWeek }
+}
+
 function milestoneProgress(store: MockStore, projectId: string) {
   const allProjects = projectId === ALL_PROJECTS
   const doneIds = new Set(
@@ -2682,6 +2706,9 @@ function route(store: MockStore, req: ApiRequest, member: Member | null): ApiRes
       if (third === 'worklogs')
         return routeIssueWorklogs(store, method, second, req.body, member as Member)
       return routeIssues(store, method, second, third, q, req.body, member as Member)
+    case 'my-stats':
+      if (method !== 'GET') fail(405, 'method not allowed')
+      return ok(myStats(store, q.get('projectId') ?? 'project-1', q.get('memberId') ?? ''))
     case 'milestone-progress':
       if (method !== 'GET') fail(405, 'method not allowed')
       return ok({ items: milestoneProgress(store, q.get('projectId') ?? 'project-1') })

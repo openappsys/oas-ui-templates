@@ -7,11 +7,7 @@ import { OSelect } from '@/components/oas-wrappers'
 
 /* ── 里程碑管理（独立 Admin 页）：卡片式行内编辑 + 进度聚合 + 逾期/完成标识 ── */
 export function MilestonesTab() {
-  const {
-    milestones: milestonesRepo,
-    issues: issuesRepo,
-    projects: projectsRepo,
-  } = useRepositories()
+  const { milestones: milestonesRepo, projects: projectsRepo } = useRepositories()
   const projects = useObservable(() => projectsRepo.liveAll(), [projectsRepo])
   const [projectId, setProjectId] = useState('project-1')
   const rows = useObservable(() => milestonesRepo.live(projectId), [milestonesRepo, projectId])

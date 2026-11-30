@@ -2,9 +2,10 @@ import { useMemo } from 'react'
 import { useRepositories } from '@/data/context'
 import { useObservable } from '@/data/use-observable'
 import type { Cycle, IssueStatus, Member } from '@/types'
-import { statusLabel, t } from '@/i18n'
+import { t } from '@/i18n'
 import { STATUS_COLOR } from '@/lib/colors'
 import { useWorkflowStates, workflowStateColor, workflowStateLabel } from '@/lib/statuses'
+import { ALL_PROJECTS } from '@/lib/filters'
 import { useProjectCounts } from '@/lib/hooks'
 import { Chart } from '@/components/Chart'
 import { toChartData } from '@/lib/chart-data'
@@ -48,7 +49,7 @@ export function DashboardView({
   memberMap: Map<string, Member>
   currentUser: string
 }) {
-  const { issues: issuesRepo, members: membersRepo, cycles: cyclesRepo } = useRepositories()
+  const { issues: issuesRepo, members: membersRepo, cycles: cyclesRepo, admin } = useRepositories()
   const counts = useProjectCounts(projectId)
   const states = useWorkflowStates(projectId)
   const members = useObservable(() => membersRepo.liveAll(), [membersRepo])
@@ -60,6 +61,26 @@ export function DashboardView({
   const workload = useObservable(
     () => issuesRepo.liveAssigneeWorkload(projectId),
     [issuesRepo, projectId],
+  )
+  // 「我的」卡：个人待办/逾期/本周完成（repo 直取，done 语义跟状态类别走）
+  const myStats = useObservable(
+    () => issuesRepo.liveMyStats(projectId, currentUser),
+    [issuesRepo, projectId, currentUser],
+  )
+  // 健康信号：复用管理总览同口径（逾期/无负责人，全项目聚合行）
+  const healthRows = useObservable(() => admin.liveProjectHealth(), [admin])
+  const health = useMemo(
+    () =>
+      projectId === ALL_PROJECTS
+        ? (healthRows ?? []).reduce(
+            (acc, h) => ({
+              overdue: acc.overdue + h.overdue,
+              unassigned: acc.unassigned + h.unassigned,
+            }),
+            { overdue: 0, unassigned: 0 },
+          )
+        : (healthRows ?? []).find((h) => h.projectId === projectId),
+    [healthRows, projectId],
   )
   const topAssignees = useMemo(() => {
     if (!members || !workload) return undefined
@@ -104,6 +125,14 @@ export function DashboardView({
     }
     return out
   }, [trendCounts])
+  // 趋势侧栏统计：总创建/日均/峰值（填限宽留白，信息增值）
+  const trendStats = useMemo(() => {
+    if (!trend || trend.length === 0) return undefined
+    const total = trend.reduce((s, p) => s + p.value, 0)
+    const avg = Math.round(total / trend.length)
+    const peakPoint = trend.reduce((m, p) => (p.value > m.value ? p : m), trend[0])
+    return { total, avg, peak: peakPoint.value, peakLabel: peakPoint.label }
+  }, [trend])
 
   // 迭代两张卡：当前迭代燃尽 + 近 6 期完成量（口径见 lib/cycle-charts）。
   // 不 memo：数据量是周期级（≤ 十几个），且 now 每次渲染都要取真时钟，缓存反而拦了时钟推进
@@ -130,18 +159,67 @@ export function DashboardView({
         <oas-statistic className="dash-card" data-testid="stat-total" title={t('dashStatAll')}>
           <span slot="value">{counts?.total.toLocaleString() ?? '…'}</span>
         </oas-statistic>
-        {(['todo', 'in_progress', 'done'] as IssueStatus[]).map((s) => (
-          <oas-statistic
-            key={s}
-            className="dash-card"
-            data-testid={`stat-${s}`}
-            title={statusLabel(s)}
-          >
+        {/* 标题用「类」口径（类别聚合：待办类=待规划+待办…），与图例单状态计数区分——
+            同屏两个「待办」不同数的困惑修复 */}
+        {(
+          [
+            ['todo', t('catTodo')],
+            ['in_progress', t('catStarted')],
+            ['done', t('catDone')],
+          ] as Array<[IssueStatus, string]>
+        ).map(([s, label]) => (
+          <oas-statistic key={s} className="dash-card" data-testid={`stat-${s}`} title={label}>
             <span slot="value" style={{ color: STATUS_COLOR[s] }}>
               {statValue(s).toLocaleString()}
             </span>
           </oas-statistic>
         ))}
+      </div>
+      {/* 「我的」+ 健康信号：个人视角（待办/逾期/本周完成）+ 团队信号（逾期红/无负责人橙） */}
+      <div className="dash-cards dash-cards-my">
+        <oas-statistic className="dash-card" data-testid="stat-my-todo" title={t('myTodo')}>
+          <span slot="value">{myStats?.todo.toLocaleString() ?? '…'}</span>
+        </oas-statistic>
+        <oas-statistic className="dash-card" data-testid="stat-my-overdue" title={t('myOverdue')}>
+          <span
+            slot="value"
+            style={{
+              color: (myStats?.overdue ?? 0) > 0 ? 'var(--oas-color-danger, #dc2626)' : undefined,
+            }}
+          >
+            {myStats?.overdue.toLocaleString() ?? '…'}
+          </span>
+        </oas-statistic>
+        <oas-statistic className="dash-card" data-testid="stat-done-week" title={t('doneThisWeek')}>
+          <span slot="value" style={{ color: STATUS_COLOR.done }}>
+            {myStats?.doneThisWeek.toLocaleString() ?? '…'}
+          </span>
+        </oas-statistic>
+        <oas-statistic className="dash-card" data-testid="stat-overdue" title={t('overdueCount')}>
+          <span
+            slot="value"
+            style={{
+              color: (health?.overdue ?? 0) > 0 ? 'var(--oas-color-danger, #dc2626)' : undefined,
+            }}
+          >
+            {health?.overdue.toLocaleString() ?? '…'}
+          </span>
+        </oas-statistic>
+        <oas-statistic
+          className="dash-card"
+          data-testid="stat-unassigned"
+          title={t('unassignedCount')}
+        >
+          <span
+            slot="value"
+            style={{
+              color:
+                (health?.unassigned ?? 0) > 0 ? 'var(--admin-health-warn, #b45309)' : undefined,
+            }}
+          >
+            {health?.unassigned.toLocaleString() ?? '…'}
+          </span>
+        </oas-statistic>
       </div>
       <div className="dash-charts">
         <div className="dash-chart-box">
@@ -156,13 +234,18 @@ export function DashboardView({
           {/* 图例（宿主自绘）：2.6.7 的 renderLegend 仅对 series>1 渲染，donut 单 series
               不出图例（组件对 donut 图例的缺口）——若上游按数据点支持后再换官方通道 */}
           <div className="dash-chart-legend" data-testid="chart-status-legend">
-            {states.map((s) => (
-              <span key={s.id} className="dash-legend-item">
-                <span className="dash-legend-dot" style={{ background: workflowStateColor(s) }} />
-                {workflowStateLabel(s)}
-                <b>{(counts?.byStatus[s.id] ?? 0).toLocaleString()}</b>
-              </span>
-            ))}
+            {states.map((s) => {
+              const n = counts?.byStatus[s.id] ?? 0
+              const pct = counts && counts.total > 0 ? Math.round((n / counts.total) * 100) : 0
+              return (
+                <span key={s.id} className="dash-legend-item">
+                  <span className="dash-legend-dot" style={{ background: workflowStateColor(s) }} />
+                  {workflowStateLabel(s)}
+                  <b>{n.toLocaleString()}</b>
+                  <span className="dash-legend-pct">{pct}%</span>
+                </span>
+              )
+            })}
           </div>
         </div>
         <div className="dash-chart-box">
@@ -170,6 +253,7 @@ export function DashboardView({
           <Chart
             type="bar"
             data={toChartData(t('chartAssignee'), topAssignees ?? [])}
+            options={{ tooltip: true }}
             testid="chart-assignee"
             label={t('chartAssigneeAria')}
           />
@@ -177,12 +261,34 @@ export function DashboardView({
       </div>
       <div className="dash-chart-box dash-chart-wide" data-testid="trend-box">
         <p className="dash-chart-title">{t('chartTrend')}</p>
-        <Chart
-          type="area"
-          data={toChartData(t('chartTrend'), trend ?? [])}
-          testid="chart-trend"
-          label={t('chartTrendAria')}
-        />
+        <div className="dash-trend-layout">
+          <Chart
+            type="area"
+            data={toChartData(t('chartTrend'), trend ?? [])}
+            testid="chart-trend"
+            label={t('chartTrendAria')}
+          />
+          {/* 右侧环比统计：填趋势图限宽留白（oas-chart 等比缩放限宽 720 防刻度放大），
+              总创建/日均/峰值由 trend 数据派生 */}
+          {trendStats && (
+            <div className="dash-trend-stats" data-testid="trend-stats">
+              <div className="dash-trend-stat">
+                <span>{t('trendTotal')}</span>
+                <b>{trendStats.total.toLocaleString()}</b>
+              </div>
+              <div className="dash-trend-stat">
+                <span>{t('trendDailyAvg')}</span>
+                <b>{trendStats.avg}</b>
+              </div>
+              <div className="dash-trend-stat">
+                <span>{t('trendPeak')}</span>
+                <b>
+                  {trendStats.peak}（{trendStats.peakLabel}）
+                </b>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
       <div className="dash-charts">
         <div className="dash-chart-box" data-testid="burndown-box">

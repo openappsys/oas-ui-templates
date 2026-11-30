@@ -131,6 +131,9 @@ test('M24 里程碑：侧栏组过滤 + 甘特里程碑条 + 抽屉选择 + 管�
   await page.getByTestId('admin-entry').click()
   await page.getByTestId('admin-nav-milestones').click()
   await expect(page.getByTestId('admin-tab-milestones')).toBeVisible({ timeout: 10_000 })
+  // 先等 seed 的 M1/M2 卡片加载再计数——数据未到时 count=0 的竞态会让
+  // 「新建后 +1」断言漂移（M24 flaky 根因之二）
+  await expect(page.locator('.ms-card').first()).toBeVisible({ timeout: 10_000 })
   const cardsBefore = await page.locator('.ms-card').count()
   await page.getByTestId('admin-milestone-new-name').fill('M3 · e2e 里程碑')
   await page.getByTestId('admin-milestone-new-desc').fill('e2e 建的验证行')

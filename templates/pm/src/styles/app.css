@@ -861,11 +861,50 @@ body {
 }
 
 /* 趋势卡：oas-chart 按宽度等比缩放（viewBox 520×280），通栏会把刻度字号放大 2 倍以上并把
-   x 轴标签挤出卡片下沿——限宽到设计尺寸（1:1），31 个日标签按 autoSkip 稀疏可读，
-   卡片高度同时落回视口内 */
+   x 轴标签挤出卡片下沿——限宽 720（放大 1.38 倍可接受）+ 右侧环比统计填留白 */
 .dash-chart-wide .pm-chart {
-  max-width: 520px;
-  margin: 0 auto;
+  max-width: 720px;
+}
+.dash-trend-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.dash-trend-layout .pm-chart {
+  flex: 1;
+  min-width: 0;
+}
+.dash-trend-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+  flex: none;
+  min-width: 132px;
+}
+.dash-trend-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dash-trend-stat span {
+  font-size: 12px;
+  color: var(--oas-color-text-secondary, #6b7280);
+}
+.dash-trend-stat b {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* 「我的」+ 健康信号卡行：与全局统计卡同构，独立一行（5 卡一行，窄屏回落） */
+.dash-cards-my {
+  margin-top: 12px;
+  grid-template-columns: repeat(5, 1fr);
+}
+@media (max-width: 1100px) {
+  .dash-cards-my {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .dash-note {
@@ -3342,6 +3381,11 @@ oas-drawer::part(close):focus-visible {
 .dash-legend-item b {
   color: var(--oas-color-text-primary, #111827);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dash-legend-pct {
+  font-size: 11px;
+  color: var(--oas-color-text-secondary, #6b7280);
   font-variant-numeric: tabular-nums;
 }
 
