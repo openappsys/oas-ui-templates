@@ -55,13 +55,21 @@ export function KanbanBoard({
   // biome-ignore lint/correctness/useExhaustiveDependencies: workflowStateLabel() 读模块级语言态，lang 是语言切换时的重算触发器
   const columns = useMemo(
     () =>
-      states.map((s) => ({
-        key: s.id,
-        title: workflowStateLabel(s),
-        // WIP 限制（提示语义非阻断）：单列卡片数超限 → 列头计数警示 + data-over-limit
-        limit: WIP_LIMIT[s.id] ?? WIP_BY_CATEGORY[s.category],
-      })),
-    [lang, states],
+      states.map((s) => {
+        // 列底合计（2.6.8 summary）：该列卡片估算之和（业务语义 = 剩余工作量）；
+        // 无估算的卡不计，合计 0 时不传（组件对缺席不渲染合计行）
+        const est = issues
+          .filter((i) => i.status === s.id)
+          .reduce((sum, i) => sum + (i.estimate ?? 0), 0)
+        return {
+          key: s.id,
+          title: workflowStateLabel(s),
+          // WIP 限制（提示语义非阻断）：单列卡片数超限 → 列头计数警示 + data-over-limit
+          limit: WIP_LIMIT[s.id] ?? WIP_BY_CATEGORY[s.category],
+          ...(est > 0 ? { summary: est } : {}),
+        }
+      }),
+    [lang, states, issues],
   )
 
   // 列内显示顺序 = cards 数组序：按 order 升序铺入
@@ -224,7 +232,14 @@ export function KanbanBoard({
     <div className="board">
       {/* 看板自身没有可见标题（列标题来自组件）：给视图补一个只读屏可见的一级标题，避免 main 下无标题 */}
       <h1 className="sr-only">{t('board')}</h1>
-      <oas-kanban ref={boardRef} data-testid="board" />
+      {/* collapsible + collapsed-columns（2.6.8）：已取消列默认折叠成窄条（纵向列名+卡数），
+          点击展开；受控属性只做初始输入，用户折叠/展开不回写（会话内组件自持） */}
+      <oas-kanban
+        ref={boardRef}
+        data-testid="board"
+        collapsible=""
+        collapsed-columns='["cancelled"]'
+      />
     </div>
   )
 }

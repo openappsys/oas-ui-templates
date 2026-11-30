@@ -529,6 +529,9 @@ function CommentsBlock({
       </div>
       {can('comment:create') && (
         <div className="comment-input-row" style={{ position: 'relative' }}>
+          {/* 自写输入行（保留理由）：2.6.8 oas-comment 内置输入行（oas-submit）不含
+              业务补全通道——本处 @提及补全（提及成员触发通知）是 PM 业务语义，
+              组件库输入行不该内置，保留自写 */}
           {/* @提及补全：input 后面的非受控检测 + 弹出候选列表 */}
           {mentionQuery !== null && mentionCandidates.length > 0 && (
             <div className="mention-pop" data-testid="mention-pop">

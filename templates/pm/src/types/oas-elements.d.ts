@@ -138,7 +138,12 @@ declare module 'react' {
       'oas-chart': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
         type?: string
       }
-      'oas-kanban': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>
+      'oas-kanban': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 列折叠 opt-in（2.6.8）：在场布尔，列头出现折叠钮 */
+        collapsible?: string
+        /** 宿主受控折叠集合（JSON 字符串数组，列 key） */
+        'collapsed-columns'?: string
+      }
       'oas-virtual-list': React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement>,
         HTMLElement

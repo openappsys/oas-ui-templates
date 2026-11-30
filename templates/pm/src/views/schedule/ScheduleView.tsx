@@ -179,6 +179,7 @@ export function ScheduleView({
       <div className="schedule-head">
         <h1 className="schedule-title">{t('schedule')}</h1>
       </div>
+      {/* conflict-check（2.6.8 opt-in）：同日同时段重叠事件自动 danger 标记 + oas-event-conflict 事件 */}
       <oas-scheduler
         ref={calRef}
         data-testid="schedule-gantt"
@@ -187,6 +188,7 @@ export function ScheduleView({
         locale={locale}
         start-hour="8"
         end-hour="19"
+        conflict-check=""
         style={{ width: '100%', flex: 1, minHeight: 420 }}
       />
     </div>
