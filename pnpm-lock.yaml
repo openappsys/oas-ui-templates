@@ -176,14 +176,14 @@ importers:
   templates/admin-pro/cdn:
     devDependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.64.1
@@ -191,14 +191,14 @@ importers:
   templates/admin-pro/cdn-mpa:
     devDependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.64.1
@@ -206,17 +206,17 @@ importers:
   templates/admin-pro/react:
     dependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@tanstack/react-query':
         specifier: ^5.104.2
         version: 5.104.2(react@19.3.1)
@@ -264,17 +264,17 @@ importers:
   templates/admin-pro/svelte:
     dependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       svelte:
         specifier: ^5.57.2
         version: 5.57.2
@@ -307,17 +307,17 @@ importers:
   templates/admin-pro/vanilla-html:
     dependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       maplibre-gl:
         specifier: ^6.18.0
         version: 6.18.0
@@ -344,17 +344,17 @@ importers:
   templates/admin-pro/vue:
     dependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       pinia:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@7.1.0-beta)(vue@3.5.44(typescript@7.1.0-beta))
@@ -393,14 +393,14 @@ importers:
   templates/desktop:
     dependencies:
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
     devDependencies:
       '@playwright/test':
         specifier: ^1.64.1
@@ -418,17 +418,17 @@ importers:
   templates/mobile-h5:
     dependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
     devDependencies:
       '@playwright/test':
         specifier: ^1.64.1
@@ -446,17 +446,17 @@ importers:
   templates/pm:
     dependencies:
       '@oas-ui/i18n':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/icons':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/theme':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       '@oas-ui/ui':
-        specifier: ^2.6.8
-        version: 2.6.8
+        specifier: ^2.6.9
+        version: 2.6.9
       dexie:
         specifier: ^4.4.6
         version: 4.4.6
@@ -647,24 +647,24 @@ packages:
   '@maplibre/vt-pbf@4.3.3':
     resolution: {integrity: sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==}
 
-  '@oas-ui/core@2.6.8':
-    resolution: {integrity: sha512-m3B52NABelXOvs1fQgcuZI1WCnPV2PPRRI1KWjFkhd49BPoI6XicHiULHWW4h+l13pVJuWxBo+sadlmhPhp98Q==}
+  '@oas-ui/core@2.6.9':
+    resolution: {integrity: sha512-myuKybWqpxcX+Nnk9gy0WSQFXE6ZKu6qZriSqj9Z6fl+M+yjBxkj6AoBj5br5bcFRVEEjV22mJg+TajSQGef4w==}
     engines: {node: ^22.18.0 || ^24.0.0 || >=26.0.0}
 
-  '@oas-ui/i18n@2.6.8':
-    resolution: {integrity: sha512-2qvIAc6+tp1tDt3aNRAJYuf7WE3qPnNlGxXKIBo9HYjOcnYZeQKI+S2iy+owpiKM0MvfREQD8bDn8f1P4p5uAQ==}
+  '@oas-ui/i18n@2.6.9':
+    resolution: {integrity: sha512-p6xjQI1bZWa6XnMMgkohKe27nPxq8U6eiUlNKSCRYEHRke4pDBkPfqagyk8cMlH33naGqBeO0SJfXrIXYP0oBA==}
     engines: {node: ^22.18.0 || ^24.0.0 || >=26.0.0}
 
-  '@oas-ui/icons@2.6.8':
-    resolution: {integrity: sha512-YrwA2tv2BjUKZi0dH1MSrhyDMkMY+HfEguKTXXFtA6WcUYdISiUiAJVBlbGC2Rpf9Wu9yP7x1+ULpBp/2in1Og==}
+  '@oas-ui/icons@2.6.9':
+    resolution: {integrity: sha512-85EOQRLuGjd2N2xK4zzFS3OU3q5B2kk6h7ocTVrrsUp115CUH5rxwaAs9zRbsnaRscSTd3hIFMd1/G4l/4ePrg==}
     engines: {node: ^22.18.0 || ^24.0.0 || >=26.0.0}
 
-  '@oas-ui/theme@2.6.8':
-    resolution: {integrity: sha512-sa9VsuiiUQPYoV8O9Qmg4hrsK4pVsDAmh/ZcdKxAstIWbmKxcraEk7HUf9Pvn1Hdm+m0HoamTm5BWL9hG2LG5w==}
+  '@oas-ui/theme@2.6.9':
+    resolution: {integrity: sha512-E66S0CloX6fT8Annc87ddauRD1L6QykPDAEIxozJg4A+MeHoO6iyqU+i6aaNr03eoshlnKoOJ13Vcv0BE8js9g==}
     engines: {node: ^22.18.0 || ^24.0.0 || >=26.0.0}
 
-  '@oas-ui/ui@2.6.8':
-    resolution: {integrity: sha512-hYUFzOor0NgowWXAKEQ8lLiU7Aucxa87tzoGO/hW1RS5e9bcWfHGroD2/jbuf036N5gjbX3a/lwfGFmHV5EEhQ==}
+  '@oas-ui/ui@2.6.9':
+    resolution: {integrity: sha512-gwF1yFhq4DejMUjySL37ZaX2fPKgsU7H0egqK1jvkXyTPkkHA5dXPKPTXKmTmxc+Dctikx+WEWkOQWfzZEG5Aw==}
     engines: {node: ^22.18.0 || ^24.0.0 || >=26.0.0}
 
   '@one-ini/wasm@0.2.1':
@@ -1979,21 +1979,21 @@ snapshots:
       '@types/geojson': 7946.0.16
       pbf: 5.1.2
 
-  '@oas-ui/core@2.6.8': {}
+  '@oas-ui/core@2.6.9': {}
 
-  '@oas-ui/i18n@2.6.8':
+  '@oas-ui/i18n@2.6.9':
     dependencies:
-      '@oas-ui/core': 2.6.8
+      '@oas-ui/core': 2.6.9
 
-  '@oas-ui/icons@2.6.8': {}
+  '@oas-ui/icons@2.6.9': {}
 
-  '@oas-ui/theme@2.6.8': {}
+  '@oas-ui/theme@2.6.9': {}
 
-  '@oas-ui/ui@2.6.8':
+  '@oas-ui/ui@2.6.9':
     dependencies:
-      '@oas-ui/core': 2.6.8
-      '@oas-ui/i18n': 2.6.8
-      '@oas-ui/icons': 2.6.8
+      '@oas-ui/core': 2.6.9
+      '@oas-ui/i18n': 2.6.9
+      '@oas-ui/icons': 2.6.9
 
   '@one-ini/wasm@0.2.1': {}
 
