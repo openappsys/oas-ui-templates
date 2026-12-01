@@ -62,8 +62,10 @@ test('admin 商品管理：price/stock 行内编辑——双击进入编辑、�
   await expect(editor).toBeVisible()
   await editor.fill('9876.5')
   await editor.press('Enter')
+  // toast 3s 存活窗口内先断言（announcer+toast 双元素含同文本，用 .first() 防 strict violation）
+  await expect(page.getByText('已保存').first()).toBeVisible()
+  // oas-edit → updateProduct → 持久化 → refresh 重渲染
   await expect(priceCell).toContainText('9,876.5')
-  await expect(page.getByText('已保存')).toBeVisible()
 
   // 非法值：validate 拦截（price 必须 >0），编辑不提交、Esc 退出后单元格保持原值
   const stockCell = page.getByTestId('product-table').locator('[data-col="stock"]').first()
