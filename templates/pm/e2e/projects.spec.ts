@@ -63,8 +63,12 @@ test('P1 全部项目：列表行跨项目（≥2 个项目）+ 计数为各项�
   await expect
     .poll(async () => (await keyPrefixes(page)).join(','), { timeout: 15_000 })
     .toBe('APP,OAS')
-  // 计数 = 各项目之和（跨项目并集，不是单项目）
-  expect(await issueTotal(page)).toBe(totalP1 + totalP2)
+  // 计数 = 各项目之和（跨项目并集，不是单项目）。
+  // 轮询而非一次性读：切到全部项目后列表先经「未过滤全集」瞬态（共 5,000）再到过滤并集，
+  // 高负载下一次读数会撞上瞬态（P1 曾两次连续复现）；poll 等其收敛到稳定值
+  await expect
+    .poll(() => issueTotal(page), { timeout: 15_000 })
+    .toBe(totalP1 + totalP2)
 })
 
 test('P2 全部项目 + 我的 Issues：只显示当前用户且跨项目', async ({ page }) => {
