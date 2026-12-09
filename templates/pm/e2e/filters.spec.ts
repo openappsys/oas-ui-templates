@@ -28,8 +28,14 @@ const sideItem = (page: Page, value: string) =>
 
 const rowStatuses = (page: Page) => page.locator('.issue-row .issue-status').allTextContents()
 
+/** 等 header 总量计数解析完成（不再显示 '…'）——解析前读取会拿到回退值/省略号 */
+async function waitTotalResolved(page: Page): Promise<void> {
+  await expect(page.getByTestId('issue-total')).not.toHaveText('…', { timeout: 60_000 })
+}
+
 test('F1 两状态并集：行状态只含这两态，侧栏双高亮，总数文案仍是项目总量', async ({ page }) => {
   await waitForSeed(page)
+  await waitTotalResolved(page)
   const totalBefore = await page.getByTestId('issue-total').textContent()
 
   await sideItem(page, 'status:todo').click()

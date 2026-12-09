@@ -33,6 +33,13 @@ async function issueTotal(page: Page): Promise<number> {
   return Number((text.replace(/,/g, '').match(/^\d+/) ?? ['0'])[0])
 }
 
+/** 等 header 总量计数解析完成（不再显示加载省略号）。
+ *  counts（liveCounts 全量计数）异步解析，解析前 header 为 '…'；此前读取会拿到
+ *  「窗口条数伪装总量」的回退值或省略号，必须等其就绪再取数 */
+async function waitTotalResolved(page: Page): Promise<void> {
+  await expect(page.getByTestId('issue-total')).not.toHaveText('…', { timeout: 60_000 })
+}
+
 /** 当前窗口各行的 key 前缀集合（OAS/APP） */
 const keyPrefixes = (page: Page) =>
   page
@@ -42,12 +49,14 @@ const keyPrefixes = (page: Page) =>
 
 test('P1 全部项目：列表行跨项目（≥2 个项目）+ 计数为各项目之和', async ({ page }) => {
   await waitForSeed(page)
+  await waitTotalResolved(page)
   // 默认 project-1
   await expect(sideItem(page, 'project:project-1')).toHaveAttribute('aria-pressed', 'true')
   const totalP1 = await issueTotal(page)
   expect(totalP1).toBeGreaterThan(0)
 
   await sideItem(page, 'project:project-2').click()
+  await waitTotalResolved(page)
   await expect
     .poll(async () => (await keyPrefixes(page)).join(','), { timeout: 15_000 })
     .toBe('APP')
@@ -64,8 +73,8 @@ test('P1 全部项目：列表行跨项目（≥2 个项目）+ 计数为各项�
     .poll(async () => (await keyPrefixes(page)).join(','), { timeout: 15_000 })
     .toBe('APP,OAS')
   // 计数 = 各项目之和（跨项目并集，不是单项目）。
-  // 轮询而非一次性读：切到全部项目后列表先经「未过滤全集」瞬态（共 5,000）再到过滤并集，
-  // 高负载下一次读数会撞上瞬态（P1 曾两次连续复现）；poll 等其收敛到稳定值
+  // 轮询收敛：总量计数按 projectId 重新订阅，切视图后先经 '…'/过渡值再到稳定值；
+  // poll 等其收敛（实测稳定态：项目总量之和 = 全部项目总量）
   await expect
     .poll(() => issueTotal(page), { timeout: 15_000 })
     .toBe(totalP1 + totalP2)

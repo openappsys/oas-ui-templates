@@ -46,7 +46,9 @@ export function IssueListView({
   /** 窗口订阅失败（首次加载/重试失败）：有数据时保留旧表，无数据时显示错误态 */
   error?: unknown
   onRetry?: () => void
-  total: number
+  /** 项目总量（liveCounts 全量计数，与窗口/筛选无关）；undefined = 计数未解析——
+   *  不得回退到 issues.length（会把窗口 200 条伪装成总量，counts 解析后文案跳变） */
+  total?: number
   filters: Filters
   setFilters: React.Dispatch<React.SetStateAction<Filters>>
   grouping: Grouping
@@ -71,9 +73,12 @@ export function IssueListView({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [cursorIndex, setCursorIndex] = useState(-1)
   const list = issues ?? []
-  // 三重态：有错误且无数据 → 错误态；无数据 → 加载中；有数据 → 表格（错误只进 console，不闪空表）
+  // 三重态：有错误且无数据 → 错误态；数据或总量计数未就绪 → 加载中；
+  // 两者就绪 → 表格（错误只进 console，不闪空表）。
+  // total 未就绪也判加载中：避免「窗口条数伪装总量」的回退读数（counts 解析后文案跳变，
+  // e2e 与用户在回退窗口内会读到假稳定值）
   const failed = error !== undefined && issues === undefined
-  const loading = issues === undefined && !failed
+  const loading = (issues === undefined || total === undefined) && !failed
   const hasActiveFilter = hasActiveFilters(filters)
   const emptyText = hasActiveFilter ? t('emptyNoMatch') : t('emptyNoData')
   const canBulk = can('bulk:apply')
@@ -309,11 +314,11 @@ export function IssueListView({
             ? '—'
             : loading
               ? '…'
-              : total > list.length
+              : (total ?? 0) > list.length
                 ? t('issueTotalMore')
-                    .replace('{total}', total.toLocaleString())
+                    .replace('{total}', (total ?? 0).toLocaleString())
                     .replace('{n}', list.length.toLocaleString())
-                : t('issueTotal').replace('{total}', total.toLocaleString())}
+                : t('issueTotal').replace('{total}', (total ?? 0).toLocaleString())}
         </span>
       </div>
       <div className="issue-toolbar" data-testid="issue-toolbar">

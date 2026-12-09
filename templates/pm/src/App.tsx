@@ -1567,7 +1567,7 @@ function Workspace({
                     subProgress={subProgress}
                     error={issueWindow.error}
                     onRetry={retryWindow}
-                    total={counts?.total ?? issues?.length ?? 0}
+                    total={counts?.total}
                     filters={filters}
                     setFilters={setFilters}
                     grouping={grouping}
