@@ -101,7 +101,7 @@
       <div class="setting-label">{tt('settings.general.pageSizeLabel')}</div>
       <div class="setting-hint">{tt('settings.general.pageSizeHint')}</div>
     </div>
-    <oas-select
+    <oas-select portal="off"
       data-testid="page-size"
       value={pageSize}
       options={pageSizeOptions}

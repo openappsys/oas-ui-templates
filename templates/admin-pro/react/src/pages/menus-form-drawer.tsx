@@ -190,6 +190,7 @@ export function MenusFormDrawer({
 
   return (
     <oas-drawer
+      portal="off"
       ref={drawerRef}
       data-testid="menu-form-drawer"
       title={editing ? t('menus.editMenu', { title: editing.title }) : t('menus.new')}
@@ -231,6 +232,7 @@ export function MenusFormDrawer({
               {t('menus.form.parent')}
             </label>
             <oas-tree-select
+              portal="off"
               ref={parentRef}
               id="mf-parent"
               data-testid="mf-parent"

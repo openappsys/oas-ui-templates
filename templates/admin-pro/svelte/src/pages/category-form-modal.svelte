@@ -106,7 +106,7 @@
   }
 </script>
 
-<oas-modal
+<oas-modal portal="off"
   data-testid="category-modal"
   no-footer
   visible={open ? '' : null}

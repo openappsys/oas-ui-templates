@@ -68,7 +68,7 @@
   })
 </script>
 
-<oas-drawer
+<oas-drawer portal="off"
   bind:this={drawerEl}
   data-testid="order-drawer"
   placement="right"

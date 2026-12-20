@@ -153,6 +153,7 @@ export function MilestonesTab() {
                   </oas-tag>
                 )}
                 <oas-popconfirm
+                  portal="off"
                   data-milestone-id={m.id}
                   ref={(el) => {
                     if (el) (el as HTMLElement).setAttribute('title', confirmText)

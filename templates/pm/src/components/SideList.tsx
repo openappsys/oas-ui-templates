@@ -354,7 +354,7 @@ export function SideList({
   }, [sections])
 
   return (
-    <oas-sidebar ref={barRef} data-testid="side-list" shortcut="">
+    <oas-sidebar portal="off" ref={barRef} data-testid="side-list" shortcut="">
       {/* 成员筛选是筛选区最后一项：走组件默认插槽（紧接迭代/清除之后，同一滚动区） */}
       {trailing}
     </oas-sidebar>

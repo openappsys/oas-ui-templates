@@ -173,7 +173,7 @@ const FORM_BODY = (): string => `
       </div>
       <div class="form-field">
         <label class="form-label" for="pf-category">${t('products.category')}</label>
-        <oas-select id="pf-category" data-testid="pf-category" name="category"></oas-select>
+        <oas-select portal="off" id="pf-category" data-testid="pf-category" name="category"></oas-select>
       </div>
       <div class="form-field">
         <label class="form-label" for="pf-price">${t('products.th.price')}</label>
@@ -224,7 +224,7 @@ export function render(el: HTMLElement): () => void {
         : ''
 
   const columnsMarkup = `
-    <oas-modal data-testid="product-columns-modal" id="product-columns-modal" title="${t('products.columns.title')}" no-footer>
+    <oas-modal portal="off" portal="off" data-testid="product-columns-modal" id="product-columns-modal" title="${t('products.columns.title')}" no-footer>
       <div class="product-columns-list" data-testid="product-columns-list"></div>
       <div class="form-actions">
         <oas-space justify="end">
@@ -245,7 +245,7 @@ export function render(el: HTMLElement): () => void {
       </div>
       <div class="products-toolbar">
         <oas-input data-testid="product-search" placeholder="${t('products.search')}" clearable prefix-icon="search"></oas-input>
-        <oas-select data-testid="product-category" placeholder="${t('products.category')}" options='${JSON.stringify(FILTER_OPTIONS([]))}' value=""></oas-select>
+        <oas-select portal="off" data-testid="product-category" placeholder="${t('products.category')}" options='${JSON.stringify(FILTER_OPTIONS([]))}' value=""></oas-select>
         <oas-segmented data-testid="product-view" class="products-view-toggle" options='${JSON.stringify(VIEW_OPTIONS())}' value="${state.view}"></oas-segmented>
         <oas-button data-testid="product-columns" class="products-columns-btn" icon="gear">${t('products.columns.title')}</oas-button>
       </div>
@@ -254,7 +254,7 @@ export function render(el: HTMLElement): () => void {
         <oas-space class="product-batch-actions" justify="end">
           <oas-button data-testid="product-batch-unlist" size="small">${t('products.batch.unlist')}</oas-button>
           <oas-button data-testid="product-batch-list" size="small">${t('products.batch.list')}</oas-button>
-          <oas-popconfirm data-testid="product-batch-del-pop" id="product-batch-del-pop" title="">
+          <oas-popconfirm data-testid="product-batch-del-pop" id="product-batch-del-pop" title="" portal="off">
             <oas-button data-testid="product-batch-delete" size="small" type="danger">${t('products.batch.delete')}</oas-button>
           </oas-popconfirm>
         </oas-space>

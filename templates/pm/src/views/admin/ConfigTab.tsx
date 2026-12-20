@@ -627,6 +627,7 @@ function TrashPanel() {
           back.textContent = t('adminTrashRestore')
           back.addEventListener('click', () => void restoreRef.current(id))
           const pop = document.createElement('oas-popconfirm')
+          pop.setAttribute('portal', 'off')
           pop.setAttribute('title', t('adminTrashPurgeConfirm'))
           const gone = document.createElement('oas-button')
           gone.setAttribute('type', 'danger')
@@ -671,6 +672,7 @@ function TrashPanel() {
         />
       ) : (
         <oas-table
+          portal="off"
           ref={tableRef}
           className="admin-crud-table"
           row-key="id"

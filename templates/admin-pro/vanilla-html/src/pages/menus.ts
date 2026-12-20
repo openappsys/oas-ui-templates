@@ -123,7 +123,7 @@ export function render(el: HTMLElement): () => void {
         </oas-card>
       </div>
 
-      <oas-drawer data-testid="menu-form-drawer" id="menu-form-drawer" title="${t('menus.new')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" portal="off" data-testid="menu-form-drawer" id="menu-form-drawer" title="${t('menus.new')}" placement="right" size="medium" no-footer>
         <oas-form id="menu-form" rules='${RULES()}'>
           <div class="menu-form-body">
             <div class="form-field">
@@ -233,7 +233,7 @@ export function render(el: HTMLElement): () => void {
       <div class="menu-detail-actions">
         <oas-button data-md-action="edit" type="primary">${t('common.edit')}</oas-button>
         <oas-button data-md-action="child">${t('menus.addChild')}</oas-button>
-        <oas-popconfirm title="${t('menus.confirmDelete')}" id="md-del-pop">
+        <oas-popconfirm portal="off" portal="off" title="${t('menus.confirmDelete')}" id="md-del-pop">
           <oas-button data-md-action="delete" type="danger">${t('common.delete')}</oas-button>
         </oas-popconfirm>
       </div>`

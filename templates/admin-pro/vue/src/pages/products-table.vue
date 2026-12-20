@@ -181,7 +181,7 @@ defineExpose({ clearSelected })
 
 <template>
   <div class="table-wrap products-table-wrap" :hidden="hidden" @click="onWrapClick">
-    <oas-table
+    <oas-table portal="off"
       ref="tableRef"
       data-testid="product-table"
       row-key="id"

@@ -34,6 +34,7 @@ function cellAction(row: CategoryRow): HTMLElement {
   edit.setAttribute('icon', 'edit')
   edit.setAttribute('aria-label', t('common.edit'))
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-testid', 'category-del-pop')
   pop.setAttribute('data-del-id', String(row.id))
   pop.setAttribute('title', t('category.confirmDelete'))
@@ -99,7 +100,7 @@ export function render(el: HTMLElement): () => void {
         </div>
       </div>
 
-      <oas-modal data-testid="category-modal" no-footer>
+      <oas-modal portal="off" portal="off" data-testid="category-modal" no-footer>
         <div class="modal-body">
           <h2 id="category-modal-title">${t('category.new')}</h2>
           <oas-form id="category-form" rules='${RULES()}'>

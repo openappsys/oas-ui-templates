@@ -139,7 +139,7 @@
   })
 </script>
 
-<oas-modal
+<oas-modal portal="off"
   data-testid="user-form-modal"
   no-footer
   visible={open ? '' : null}
@@ -161,13 +161,13 @@
           name="email"
           placeholder={tt('users.email')}
         ></oas-input>
-        <oas-select
+        <oas-select portal="off"
           bind:this={roleEl}
           data-testid="field-role"
           name="roleId"
           options={roleOptions}
         ></oas-select>
-        <oas-select
+        <oas-select portal="off"
           bind:this={statusEl}
           data-testid="field-status"
           name="status"

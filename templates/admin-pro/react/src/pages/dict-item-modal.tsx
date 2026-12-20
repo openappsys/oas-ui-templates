@@ -81,7 +81,7 @@ export function DictItemModal({ open, editing, onClose, onSubmit }: DictItemModa
   )
 
   return (
-    <oas-modal ref={modalRef} data-testid="dict-item-modal" no-footer visible={open}>
+    <oas-modal portal="off" ref={modalRef} data-testid="dict-item-modal" no-footer visible={open}>
       <div className="modal-body">
         <h2 id="dict-item-title">
           {editing == null ? t('dict.newItem') : t('dict.editItem', { label: editing.label ?? '' })}

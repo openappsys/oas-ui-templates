@@ -145,6 +145,7 @@ export function LayoutTab() {
             <div className="setting-hint">{t('settings.general.routerModeHint')}</div>
           </div>
           <oas-select
+            portal="off"
             ref={routerModeRef}
             data-testid="router-mode"
             value={mode}

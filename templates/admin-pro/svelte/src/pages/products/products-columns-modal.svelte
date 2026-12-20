@@ -50,7 +50,7 @@
   }
 </script>
 
-<oas-modal
+<oas-modal portal="off"
   data-testid="product-columns-modal"
   id="product-columns-modal"
   title={tt('products.columns.title')}

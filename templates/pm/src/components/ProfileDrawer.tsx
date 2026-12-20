@@ -112,6 +112,7 @@ export function ProfileDrawer({
 
   return (
     <oas-drawer
+      portal="off"
       ref={drawerRef}
       className="profile-drawer"
       width="420px"

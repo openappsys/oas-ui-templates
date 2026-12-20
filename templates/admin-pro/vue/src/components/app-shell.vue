@@ -173,7 +173,7 @@ watch(
     <div slot="content" class="content-col">
       <TabsBar />
       <div class="crumbs-bar">
-        <oas-breadcrumb id="crumbs" :items="crumbs" />
+        <oas-breadcrumb portal="off" id="crumbs" :items="crumbs" />
       </div>
       <main id="view" :key="activePath" :class="pageEnter ? 'page-enter' : undefined">
         <router-view />

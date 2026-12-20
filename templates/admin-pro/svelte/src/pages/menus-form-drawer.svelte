@@ -186,7 +186,7 @@
   )
 </script>
 
-<oas-drawer
+<oas-drawer portal="off"
   bind:this={drawerEl}
   data-testid="menu-form-drawer"
   title={editing ? tt('menus.editMenu', { title: editing.title }) : tt('menus.new')}
@@ -222,7 +222,7 @@
       </div>
       <div class="form-field">
         <label class="form-label" for="mf-parent">{tt('menus.form.parent')}</label>
-        <oas-tree-select bind:this={parentEl} id="mf-parent" data-testid="mf-parent" placeholder={tt('menus.placeholder.top')}>
+        <oas-tree-select portal="off" bind:this={parentEl} id="mf-parent" data-testid="mf-parent" placeholder={tt('menus.placeholder.top')}>
         </oas-tree-select>
       </div>
       <div class="form-field">

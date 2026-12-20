@@ -64,7 +64,7 @@
   }
 </script>
 
-<oas-modal
+<oas-modal portal="off"
   bind:this={modalEl}
   data-testid="dict-item-modal"
   no-footer

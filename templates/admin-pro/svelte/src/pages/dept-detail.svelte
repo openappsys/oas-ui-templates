@@ -42,6 +42,7 @@
     edit.setAttribute('type', 'text')
     edit.textContent = t('common.edit')
     const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
     pop.setAttribute('data-del', String(row.id))
     pop.setAttribute('title', t('dept.confirmDelete'))
     const del = document.createElement('oas-button')
@@ -121,7 +122,7 @@
     <div class="dept-detail-actions">
       <oas-button type="primary" onclick={() => onEdit(node)}>{tt('common.edit')}</oas-button>
       <oas-button onclick={() => onAddChild(node)}>{tt('dept.addChild')}</oas-button>
-      <oas-popconfirm {...{ title: tt('dept.confirmDelete'), id: 'md-del-pop' }}>
+      <oas-popconfirm portal="off" {...{ title: tt('dept.confirmDelete'), id: 'md-del-pop' }}>
         <oas-button type="danger">{tt('common.delete')}</oas-button>
       </oas-popconfirm>
     </div>
@@ -131,7 +132,7 @@
         {#if children.length === 0}
           <div class="sub-dept-empty">{tt('dept.empty.noChildren')}</div>
         {:else}
-          <oas-table data-testid="dept-sub-table" {...{ 'row-key': 'id', ...subTableAttrs }}>
+          <oas-table portal="off" data-testid="dept-sub-table" {...{ 'row-key': 'id', ...subTableAttrs }}>
           </oas-table>
         {/if}
       </div>

@@ -18,6 +18,7 @@ function subActionCell(node: DeptTree): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(node.id))
   pop.setAttribute('title', t('dept.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -162,7 +163,7 @@ export function render(el: HTMLElement): () => void {
         </oas-card>
       </oas-splitter>
 
-      <oas-drawer data-testid="dept-form-drawer" id="dept-form-drawer" title="${t('dept.new')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" portal="off" data-testid="dept-form-drawer" id="dept-form-drawer" title="${t('dept.new')}" placement="right" size="medium" no-footer>
         <oas-form id="dept-form" rules='${RULES()}'>
           <div class="dept-form-body">
             <div class="form-field">
@@ -254,7 +255,7 @@ export function render(el: HTMLElement): () => void {
       <div class="dept-detail-actions">
         <oas-button data-md-action="edit" type="primary">${t('common.edit')}</oas-button>
         <oas-button data-md-action="child">${t('dept.addChild')}</oas-button>
-        <oas-popconfirm title="${t('dept.confirmDelete')}" id="md-del-pop">
+        <oas-popconfirm portal="off" portal="off" title="${t('dept.confirmDelete')}" id="md-del-pop">
           <oas-button data-md-action="delete" type="danger">${t('common.delete')}</oas-button>
         </oas-popconfirm>
       </div>

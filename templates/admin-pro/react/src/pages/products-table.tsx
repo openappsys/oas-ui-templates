@@ -173,6 +173,7 @@ export function ProductsTable({
       onClick={onWrapClick}
     >
       <oas-table
+        portal="off"
         ref={tableRef}
         data-testid="product-table"
         row-key="id"

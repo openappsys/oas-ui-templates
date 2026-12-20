@@ -174,7 +174,7 @@ function onSearchKeydown(e: KeyboardEvent): void {
       :aria-label="t('header.theme')"
       @click="toggleTheme"
     />
-    <oas-dropdown
+    <oas-dropdown portal="off"
       id="lang-menu"
       placement="bottom"
       arrow-point-at-center
@@ -239,7 +239,7 @@ function onSearchKeydown(e: KeyboardEvent): void {
         </oas-icon>
       </button>
     </oas-badge>
-    <oas-dropdown
+    <oas-dropdown portal="off"
       id="user-menu"
       placement="bottom"
       arrow-point-at-center

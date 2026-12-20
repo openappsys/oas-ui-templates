@@ -57,6 +57,7 @@ export function NavMenu({
   if (style === 'menubar') {
     return (
       <oas-menubar
+        portal="off"
         id={id}
         ref={navRef as React.Ref<HTMLElement>}
         orientation={vertical ? 'vertical' : 'horizontal'}
@@ -69,6 +70,7 @@ export function NavMenu({
   if (style === 'navigation') {
     return (
       <oas-navigation-menu
+        portal="off"
         id={id}
         ref={navRef as React.Ref<HTMLElement>}
         orientation={vertical ? 'vertical' : 'horizontal'}
@@ -79,6 +81,7 @@ export function NavMenu({
   return (
     <oas-sider id={popover ? undefined : 'nav-sider'}>
       <oas-sidebar
+        portal="off"
         id={id}
         ref={navRef as React.Ref<HTMLElement>}
         accordion={readSidebarAccordion()}

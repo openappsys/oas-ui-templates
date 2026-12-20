@@ -225,7 +225,7 @@
         onoas-clear={onSearchClear}
       ></oas-input>
     </div>
-    <oas-tabs data-testid="orders-tabs" active={status} onoas-change={onTabChange}>
+    <oas-tabs portal="off" data-testid="orders-tabs" active={status} onoas-change={onTabChange}>
       {#each tabItems as item (item.value)}
         <oas-tab-panel
           label={item.label}

@@ -204,7 +204,7 @@ onUnmounted(() => {
     />
     <oas-card class="logs-card" :title="t('logs.cardTitle')">
       <div class="logs-toolbar" slot="extra">
-        <oas-select
+        <oas-select portal="off"
           data-testid="logs-level"
           :placeholder="t('logs.toolbar.level')"
           clearable
@@ -220,7 +220,7 @@ onUnmounted(() => {
           @oas-input="onKeywordInput"
           @oas-clear="onKeywordClear"
         />
-        <oas-date-picker
+        <oas-date-picker portal="off"
           data-testid="logs-date"
           type="daterange"
           :placeholder="t('logs.toolbar.dateRange')"

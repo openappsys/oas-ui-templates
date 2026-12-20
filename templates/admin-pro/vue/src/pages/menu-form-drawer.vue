@@ -140,7 +140,7 @@ function onSubmit(e: Event): void {
 </script>
 
 <template>
-  <oas-drawer
+  <oas-drawer portal="off"
     data-testid="menu-form-drawer"
     :title="title"
     placement="right"
@@ -175,7 +175,7 @@ function onSubmit(e: Event): void {
         </div>
         <div class="form-field">
           <label class="form-label" for="mf-parent">{{ t('menus.form.parent') }}</label>
-          <oas-tree-select
+          <oas-tree-select portal="off"
             ref="parentRef"
             id="mf-parent"
             data-testid="mf-parent"

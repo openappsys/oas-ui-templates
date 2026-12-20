@@ -144,7 +144,7 @@ export function UserForm({ open, editingId, editing, roles, onClose, onSaved }: 
   ])
 
   return (
-    <oas-modal ref={surfaceRef} data-testid="user-form-modal" no-footer visible={open}>
+    <oas-modal portal="off" ref={surfaceRef} data-testid="user-form-modal" no-footer visible={open}>
       <div className="modal-body">
         <h2 id="form-title">{title}</h2>
         <oas-form ref={formRef} id="user-form" rules={rules}>
@@ -162,12 +162,14 @@ export function UserForm({ open, editingId, editing, roles, onClose, onSaved }: 
               placeholder={t('users.email')}
             />
             <oas-select
+              portal="off"
               ref={roleRef}
               data-testid="field-role"
               name="roleId"
               options={roleOptions}
             />
             <oas-select
+              portal="off"
               ref={statusRef}
               data-testid="field-status"
               name="status"

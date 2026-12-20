@@ -112,7 +112,7 @@
         placeholder={tt("login.namePlaceholder")}
         onoas-enter={requestSubmit}
       ></oas-input>
-      <oas-select data-testid="login-role" name="role" value="admin" options={roleOptions}></oas-select>
+      <oas-select portal="off" data-testid="login-role" name="role" value="admin" options={roleOptions}></oas-select>
       
       <oas-button data-testid="login-submit" type="primary" block onclick={requestSubmit}>
         {tt("login.submit")}

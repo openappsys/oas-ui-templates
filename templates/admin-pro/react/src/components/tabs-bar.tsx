@@ -65,6 +65,7 @@ export function TabsBar() {
   return (
     <div className="tabs-bar">
       <oas-tabs
+        portal="off"
         // oas-tabs 对子 panel 只观察 childList 变化，label 文案更新不重读——切语言时重挂载刷新页签头
         key={locale}
         id="page-tabs"

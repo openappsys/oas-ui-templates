@@ -249,6 +249,7 @@ export function ResourceView({
         )}
         {canLevel && overloaded > 0 && (
           <oas-popconfirm
+            portal="off"
             ref={popRef}
             title={t('resourceLevelConfirm')}
             data-testid="resource-level-confirm"

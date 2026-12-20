@@ -298,6 +298,7 @@ export default function DeptPage() {
       </oas-splitter>
 
       <oas-drawer
+        portal="off"
         ref={drawerRef}
         data-testid="dept-form-drawer"
         title={editingNode ? t('dept.editDept', { name: editingNode.name }) : t('dept.new')}
@@ -325,6 +326,7 @@ export default function DeptPage() {
                 {t('dept.form.parent')}
               </label>
               <oas-tree-select
+                portal="off"
                 ref={parentRef}
                 id="df-parent"
                 data-testid="df-parent"

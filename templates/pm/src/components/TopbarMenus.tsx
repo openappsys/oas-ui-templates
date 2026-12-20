@@ -66,6 +66,7 @@ export function SettingsMenu({
 
   return (
     <oas-dropdown
+      portal="off"
       ref={ref}
       className="tb-menu"
       data-testid="settings-menu"
@@ -139,6 +140,7 @@ export function UserMenu({
   })
   return (
     <oas-dropdown
+      portal="off"
       ref={ref}
       className="tb-user-menu"
       data-testid="user-menu"

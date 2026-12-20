@@ -85,6 +85,7 @@
     edit.setAttribute('type', 'text')
     edit.textContent = t('common.edit')
     const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
     pop.setAttribute('data-del', String(row.id))
     pop.setAttribute('title', t('roles.confirmDelete'))
     const del = document.createElement('oas-button')
@@ -303,11 +304,11 @@
   </div>
   <oas-card class="list-card" title={tt('roles.list')}>
     <div class="table-wrap" id="roles-wrap" role="presentation" bind:this={tableWrapEl} onclick={onTableWrapClick}>
-      <oas-table data-testid="roles-table" {...{ 'row-key': 'id', ...tableAttrs }}></oas-table>
+      <oas-table portal="off" data-testid="roles-table" {...{ 'row-key': 'id', ...tableAttrs }}></oas-table>
     </div>
   </oas-card>
 
-  <oas-drawer
+  <oas-drawer portal="off"
     bind:this={drawerEl}
     data-testid="role-form-drawer"
     title={editingId == null ? tt('roles.new') : tt('roles.editRole', { id: editingId })}

@@ -213,7 +213,7 @@ const viewOptions = computed(() =>
         prefix-icon="search"
         @oas-input="onSearchInput"
         @oas-clear="onSearchClear"
-      />      <oas-select
+      />      <oas-select portal="off"
         data-testid="product-category"
         :placeholder="t('products.category')"
         :options="filterOptions"

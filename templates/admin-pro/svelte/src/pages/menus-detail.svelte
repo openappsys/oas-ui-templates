@@ -67,7 +67,7 @@
       <oas-button type="primary" onclick={() => onEdit(node)}>{tt('common.edit')}</oas-button>
       
       <oas-button onclick={() => onAddChild(node)}>{tt('menus.addChild')}</oas-button>
-      <oas-popconfirm {...{ title: tt('menus.confirmDelete'), id: 'md-del-pop' }}>
+      <oas-popconfirm portal="off" {...{ title: tt('menus.confirmDelete'), id: 'md-del-pop' }}>
         <oas-button type="danger">{tt('common.delete')}</oas-button>
       </oas-popconfirm>
     </div>

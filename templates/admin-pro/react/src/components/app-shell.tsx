@@ -152,7 +152,7 @@ export function AppShell() {
         <div slot="content" className="content-col">
           <TabsBar />
           <div className="crumbs-bar">
-            <oas-breadcrumb id="crumbs" items={crumbs} />
+            <oas-breadcrumb portal="off" id="crumbs" items={crumbs} />
           </div>
           <main id="view" key={activePath} className={isRouteSwitch ? 'page-enter' : undefined}>
             <Suspense fallback={null}>

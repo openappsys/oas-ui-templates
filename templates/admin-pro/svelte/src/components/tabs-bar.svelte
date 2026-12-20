@@ -105,7 +105,7 @@
 <div class="tabs-bar">
   <!-- oas-tabs 只观察 childList，label 变化不重读——切语言时按 locale 重挂载刷新页签头 -->
   {#key $locale}
-    <oas-tabs
+    <oas-tabs portal="off"
       id="page-tabs"
       data-testid="page-tabs"
       type="card"

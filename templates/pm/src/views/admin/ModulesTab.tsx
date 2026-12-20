@@ -197,6 +197,7 @@ export function ModulesTab() {
                   </oas-tag>
                 ) : null}
                 <oas-popconfirm
+                  portal="off"
                   data-module-id={m.id}
                   ref={(el) => {
                     if (el) (el as HTMLElement).setAttribute('title', confirmText)

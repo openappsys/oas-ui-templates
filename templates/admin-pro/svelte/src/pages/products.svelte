@@ -262,7 +262,7 @@
       onoas-input={onSearchInput}
       onoas-clear={onSearchClear}
     ></oas-input>
-    <oas-select
+    <oas-select portal="off"
       data-testid="product-category"
       placeholder={tt('products.category')}
       options={filterOptions}

@@ -131,6 +131,7 @@ export function OrdersTable({
   return (
     <div className={`table-wrap${empty ? ' is-empty' : ''}`} id="orders-table-wrap">
       <oas-table
+        portal="off"
         ref={tableRef}
         data-testid="orders-list"
         row-key="id"

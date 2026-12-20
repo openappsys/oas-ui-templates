@@ -171,7 +171,7 @@
         </div>
         <div class="form-field">
           <label class="form-label" for="pf-category">{tt('products.category')}</label>
-          <oas-select
+          <oas-select portal="off"
             bind:this={catEl}
             id="pf-category"
             data-testid="pf-category"
@@ -206,7 +206,7 @@
         </div>
         <div class="form-field">
           <label class="form-label" for="pf-date">{tt('products.form.listedDate')}</label>
-          <oas-date-picker
+          <oas-date-picker portal="off"
             bind:this={dateEl}
             id="pf-date"
             data-testid="pf-date"
@@ -215,7 +215,7 @@
         </div>
         <div class="form-field">
           <label class="form-label" for="pf-cover">{tt('products.form.cover')}</label>
-          <oas-upload id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture"></oas-upload>
+          <oas-upload portal="off" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture"></oas-upload>
         </div>
         <div class="form-actions">
           <oas-space justify="end">

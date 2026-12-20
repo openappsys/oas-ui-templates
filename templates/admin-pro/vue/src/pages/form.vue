@@ -309,7 +309,7 @@ function onProductsChange(e: Event): void {
         </div>
         <div class="form-field">
           <label class="form-label" for="form-date">{{ t('form.label.expectDate') }}</label>
-          <oas-date-picker id="form-date" data-testid="form-date" :min="minDate" @oas-change="onDateChange" />
+          <oas-date-picker portal="off" id="form-date" data-testid="form-date" :min="minDate" @oas-change="onDateChange" />
         </div>
       </div>
       <div class="form-step" data-testid="form-step3" :hidden="step !== 2">

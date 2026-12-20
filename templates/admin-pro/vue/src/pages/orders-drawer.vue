@@ -58,7 +58,7 @@ const detailTo = computed(() => ({
 </script>
 
 <template>
-  <oas-drawer
+  <oas-drawer portal="off"
     data-testid="order-drawer"
     :title="t('orders.detailTitle')"
     placement="right"

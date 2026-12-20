@@ -238,6 +238,7 @@ export function MembersTab({
         render: (row) => {
           const id = String(row.id)
           const pop = document.createElement('oas-popconfirm')
+          pop.setAttribute('portal', 'off')
           const del = document.createElement('oas-button')
           del.setAttribute('type', 'danger')
           // 行内删除视觉降级：红字无边框（text 变体），destructive 操作不与主操作抢眼
@@ -322,6 +323,7 @@ export function MembersTab({
       )}
       <div className="admin-panel">
         <oas-table
+          portal="off"
           ref={tableRef}
           className="admin-crud-table"
           row-key="id"
@@ -330,7 +332,7 @@ export function MembersTab({
         />
       </div>
 
-      <oas-modal ref={modalRef} no-footer data-testid="admin-member-modal">
+      <oas-modal portal="off" ref={modalRef} no-footer data-testid="admin-member-modal">
         <div className="create-body">
           <div className="create-field">
             <label htmlFor="admin-member-name">{t('adminMemberName')}</label>

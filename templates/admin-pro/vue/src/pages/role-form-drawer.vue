@@ -134,7 +134,7 @@ async function onSubmit(e: Event): Promise<void> {
 </script>
 
 <template>
-  <oas-drawer
+  <oas-drawer portal="off"
     data-testid="role-form-drawer"
     :title="title"
     placement="right"

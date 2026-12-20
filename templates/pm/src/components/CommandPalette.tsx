@@ -20,7 +20,7 @@ interface CommandItem {
   separator?: boolean
 }
 
-type CommandHost = HTMLElement & { items?: CommandItem[] }
+type CommandHost = HTMLElement & { items?: CommandItem[]; portal?: string }
 
 export function CommandPalette({
   open,
@@ -272,6 +272,7 @@ export function CommandPalette({
 
   return (
     <oas-command
+      portal="off"
       ref={hostRef}
       data-testid="command-palette"
       should-filter="false"

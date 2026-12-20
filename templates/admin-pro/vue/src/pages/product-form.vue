@@ -130,7 +130,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
 <template>
   <!-- vanilla surfaceMarkup：dialog=oas-modal 内嵌 h2#form-title；drawer=oas-drawer title 属性；
        visible 布尔存在性语义-->
-  <oas-modal
+  <oas-modal portal="off"
     v-if="mode === 'dialog'"
     data-testid="product-dialog"
     id="product-surface"
@@ -154,7 +154,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
           </div>
           <div class="form-field">
             <label class="form-label" for="pf-category">{{ t('products.category') }}</label>
-            <oas-select
+            <oas-select portal="off"
               ref="catRef"
               id="pf-category"
               data-testid="pf-category"
@@ -187,7 +187,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
           </div>
           <div class="form-field">
             <label class="form-label" for="pf-date">{{ t('products.form.listedDate') }}</label>
-            <oas-date-picker
+            <oas-date-picker portal="off"
               ref="dateRef"
               id="pf-date"
               data-testid="pf-date"
@@ -196,7 +196,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
           </div>
           <div class="form-field">
             <label class="form-label" for="pf-cover">{{ t('products.form.cover') }}</label>
-            <oas-upload ref="uploadRef" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture" />
+            <oas-upload portal="off" ref="uploadRef" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture" />
           </div>
           <div class="form-actions">
             <oas-space justify="end">
@@ -213,7 +213,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
     </div>
   </oas-modal>
   <!-- drawer 分支：表单体与 dialog 分支逐行一致（见头注释第 5 条） -->
-  <oas-drawer
+  <oas-drawer portal="off"
     v-else
     data-testid="product-drawer"
     id="product-surface"
@@ -238,7 +238,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
         </div>
         <div class="form-field">
           <label class="form-label" for="pf-category">{{ t('products.category') }}</label>
-          <oas-select
+          <oas-select portal="off"
             ref="catRef"
             id="pf-category"
             data-testid="pf-category"
@@ -271,7 +271,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
         </div>
         <div class="form-field">
           <label class="form-label" for="pf-date">{{ t('products.form.listedDate') }}</label>
-          <oas-date-picker
+          <oas-date-picker portal="off"
             ref="dateRef"
             id="pf-date"
             data-testid="pf-date"
@@ -280,7 +280,7 @@ const catOptions = computed(() => JSON.stringify(props.categories))
         </div>
         <div class="form-field">
           <label class="form-label" for="pf-cover">{{ t('products.form.cover') }}</label>
-          <oas-upload ref="uploadRef" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture" />
+          <oas-upload portal="off" ref="uploadRef" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture" />
         </div>
         <div class="form-actions">
           <oas-space justify="end">

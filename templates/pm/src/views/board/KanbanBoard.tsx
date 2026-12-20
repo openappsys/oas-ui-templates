@@ -235,6 +235,7 @@ export function KanbanBoard({
       {/* collapsible + collapsed-columns（2.6.8）：已取消列默认折叠成窄条（纵向列名+卡数），
           点击展开；受控属性只做初始输入，用户折叠/展开不回写（会话内组件自持） */}
       <oas-kanban
+        portal="off"
         ref={boardRef}
         data-testid="board"
         collapsible=""

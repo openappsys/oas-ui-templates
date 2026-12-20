@@ -54,6 +54,7 @@ export function ProductsBatchBar({
           {t('products.batch.list')}
         </oas-button>
         <oas-popconfirm
+          portal="off"
           ref={delPopRef}
           data-testid="product-batch-del-pop"
           id="product-batch-del-pop"

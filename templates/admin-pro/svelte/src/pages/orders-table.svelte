@@ -93,7 +93,7 @@
 </script>
 
 <div class="table-wrap" class:is-empty={empty} id="orders-table-wrap">
-  <oas-table
+  <oas-table portal="off"
     bind:this={tableEl}
     data-testid="orders-list"
     row-key="id"

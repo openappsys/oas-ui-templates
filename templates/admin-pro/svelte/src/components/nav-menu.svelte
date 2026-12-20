@@ -60,7 +60,7 @@
 </script>
 
 {#if menuStyle === 'menubar'}
-  <oas-menubar
+  <oas-menubar portal="off"
     {id}
     bind:this={navEl}
     orientation={vertical ? 'vertical' : 'horizontal'}
@@ -70,7 +70,7 @@
     onoas-select={onSelect}
   ></oas-menubar>
 {:else if menuStyle === 'navigation'}
-  <oas-navigation-menu
+  <oas-navigation-menu portal="off"
     {id}
     bind:this={navEl}
     orientation={vertical ? 'vertical' : 'horizontal'}
@@ -79,7 +79,7 @@
   ></oas-navigation-menu>
 {:else}
   <oas-sider id={popover ? null : 'nav-sider'}>
-    <oas-sidebar
+    <oas-sidebar portal="off"
       {id}
       bind:this={navEl}
       accordion={accordion ? '' : null}

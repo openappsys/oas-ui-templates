@@ -36,6 +36,7 @@ function subActionCell(node: DeptTree, t: TFunc): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(node.id))
   pop.setAttribute('title', t('dept.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -122,7 +123,7 @@ function DeptDetailInner({
         <oas-button data-md-action="child" onClick={() => onAddChild(node)}>
           {t('dept.addChild')}
         </oas-button>
-        <oas-popconfirm title={t('dept.confirmDelete')} id="md-del-pop">
+        <oas-popconfirm portal="off" title={t('dept.confirmDelete')} id="md-del-pop">
           <oas-button data-md-action="delete" type="danger">
             {t('common.delete')}
           </oas-button>
@@ -135,6 +136,7 @@ function DeptDetailInner({
             <div className="sub-dept-empty">{t('dept.empty.noChildren')}</div>
           ) : (
             <oas-table
+              portal="off"
               data-testid="dept-sub-table"
               row-key="id"
               columns={columns}

@@ -63,13 +63,13 @@ const stackedOptions = JSON.stringify({ showLegend: true })
       </div>
       <div class="board-charts">
         <oas-card class="chart-card" :title="t('board.monthRevenue')">
-          <oas-chart type="bar" :data="barData" :aria-label="t('board.monthRevenue')" />
+          <oas-chart portal="off" type="bar" :data="barData" :aria-label="t('board.monthRevenue')" />
         </oas-card>
         <oas-card class="chart-card" :title="t('board.categoryShare')">
-          <oas-chart type="pie" :data="pieData" :aria-label="t('board.categoryShare')" />
+          <oas-chart portal="off" type="pie" :data="pieData" :aria-label="t('board.categoryShare')" />
         </oas-card>
         <oas-card class="chart-card chart-card--wide" :title="t('board.channelTrend')">
-          <oas-chart
+          <oas-chart portal="off"
             type="stacked-bar"
             :options="stackedOptions"
             :data="stackedData"

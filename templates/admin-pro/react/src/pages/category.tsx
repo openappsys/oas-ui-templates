@@ -54,6 +54,7 @@ function cellAction(row: CategoryRow, t: TFunc): HTMLElement {
   edit.setAttribute('icon', 'edit')
   edit.setAttribute('aria-label', t('common.edit'))
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-testid', 'category-del-pop')
   pop.setAttribute('data-del-id', String(row.id))
   pop.setAttribute('title', t('category.confirmDelete'))
@@ -282,6 +283,7 @@ export default function CategoryPage() {
           onClick={onWrapClick}
         >
           <oas-table
+            portal="off"
             ref={tableRef}
             data-testid="category-table"
             row-key="id"
@@ -298,7 +300,13 @@ export default function CategoryPage() {
         </div>
       </div>
 
-      <oas-modal ref={modalRef} data-testid="category-modal" no-footer visible={modalOpen}>
+      <oas-modal
+        portal="off"
+        ref={modalRef}
+        data-testid="category-modal"
+        no-footer
+        visible={modalOpen}
+      >
         <div className="modal-body">
           <h2 id="category-modal-title">
             {editingId == null ? t('category.new') : t('category.edit')}

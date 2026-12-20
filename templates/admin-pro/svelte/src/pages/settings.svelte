@@ -69,7 +69,7 @@
     <!-- 标准 oas-tabs 结构：oas-tab-panel 子元素（slot 投射），组件自动管理 tab 头 + 面板显隐；
          竖排用官方 tab-position="left" 驱动。oas-tabs 只观察 childList——切语言时按 locale 重挂载 -->
     {#key $locale}
-      <oas-tabs
+      <oas-tabs portal="off"
         id="settings-tabs"
         data-testid="settings-tabs"
         active="appearance"

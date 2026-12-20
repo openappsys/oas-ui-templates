@@ -82,6 +82,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
   return (
     <oas-command
+      portal="off"
       id="command"
       ref={commandRef as React.Ref<HTMLElement>}
       hotkey="false"

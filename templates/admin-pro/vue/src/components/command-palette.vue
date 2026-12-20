@@ -77,7 +77,7 @@ onUnmounted(() => document.removeEventListener('keydown', onGlobalKeydown))
 <template>
   <!-- open 用存在性语义：oas-command 无同名 DOM 访问器，Vue 布尔绑定会写成 open="false"
        字符串，组件按「属性存在即开」判定——true→空串属性、false→移除属性（全壳布尔属性同理） -->
-  <oas-command
+  <oas-command portal="off"
     id="command"
     hotkey="false"
     close-on-select="false"

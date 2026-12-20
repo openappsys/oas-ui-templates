@@ -119,7 +119,7 @@ defineExpose({ resetPage })
 </script>
 
 <template>
-  <oas-table
+  <oas-table portal="off"
     ref="tableRef"
     data-testid="orders-list"
     row-key="id"

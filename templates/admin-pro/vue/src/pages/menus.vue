@@ -200,7 +200,7 @@ function onFormSubmit(p: MenuFormPayload): void {
             <div class="menu-detail-actions">
               <oas-button type="primary" @click="onEditSelected">{{ t('common.edit') }}</oas-button>
               <oas-button @click="onAddChild">{{ t('menus.addChild') }}</oas-button>
-              <oas-popconfirm :title="t('menus.confirmDelete')" @oas-ok="onDeleteSelected">
+              <oas-popconfirm portal="off" :title="t('menus.confirmDelete')" @oas-ok="onDeleteSelected">
                 <oas-button type="danger">{{ t('common.delete') }}</oas-button>
               </oas-popconfirm>
             </div>

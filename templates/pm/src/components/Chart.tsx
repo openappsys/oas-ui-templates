@@ -23,5 +23,13 @@ export function Chart({
     if (options) el.setAttribute('options', JSON.stringify(options))
     el.setAttribute('class', 'pm-chart')
   }, [type, data, options])
-  return <oas-chart ref={ref} data-testid={testid} aria-label={label} data-className="pm-chart" />
+  return (
+    <oas-chart
+      portal="off"
+      ref={ref}
+      data-testid={testid}
+      aria-label={label}
+      data-className="pm-chart"
+    />
+  )
 }

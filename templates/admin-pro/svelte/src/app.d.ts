@@ -8,7 +8,10 @@
 //   - kebab-case 属性用引号键名；oas-* 自定义事件模板直绑 onoas-xxx={handler}（Svelte 5 原生支持）
 import type { HTMLAttributes } from 'svelte/elements'
 
-type OasBase = HTMLAttributes<HTMLElement>
+type OasBase = HTMLAttributes<HTMLElement> & {
+  /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+  portal?: string
+}
 
 /** 存在性语义的布尔属性：'' → 开启，null → 移除 */
 type OasFlag = string | boolean | null

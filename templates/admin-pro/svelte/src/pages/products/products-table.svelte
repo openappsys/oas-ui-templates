@@ -182,7 +182,7 @@
 </script>
 
 <div class="table-wrap products-table-wrap" role="presentation" hidden={hidden} onclick={onWrapClick}>
-  <oas-table
+  <oas-table portal="off"
     bind:this={tableEl}
     data-testid="product-table"
     row-key="id"

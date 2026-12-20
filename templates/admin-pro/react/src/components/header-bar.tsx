@@ -196,6 +196,7 @@ export function HeaderBar({
         onClick={toggleTheme}
       />
       <oas-dropdown
+        portal="off"
         id="lang-menu"
         ref={langMenuRef as React.Ref<HTMLElement>}
         placement="bottom"
@@ -234,6 +235,7 @@ export function HeaderBar({
         </button>
       </oas-badge>
       <oas-dropdown
+        portal="off"
         id="user-menu"
         ref={userMenuRef as React.Ref<HTMLElement>}
         placement="bottom"

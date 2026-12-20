@@ -10,7 +10,10 @@
 import type { DetailedHTMLProps, HTMLAttributes } from 'react'
 import type { TableColumn } from '@oas-ui/ui/data/table'
 
-type OasBase = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>
+type OasBase = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+  /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+  portal?: string
+}
 
 declare module 'react/jsx-runtime' {
   namespace JSX {

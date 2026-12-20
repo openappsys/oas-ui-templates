@@ -63,6 +63,7 @@ function actionCell(row: RoleRow, t: TFunc): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(row.id))
   pop.setAttribute('title', t('roles.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -280,6 +281,7 @@ export default function RolesPage() {
       <oas-card className="list-card" title={t('roles.list')}>
         <div className="table-wrap" id="roles-wrap" role="presentation" onClick={onTableWrapClick}>
           <oas-table
+            portal="off"
             ref={tableRef}
             data-testid="roles-table"
             row-key="id"
@@ -291,6 +293,7 @@ export default function RolesPage() {
       </oas-card>
 
       <oas-drawer
+        portal="off"
         ref={drawerRef}
         data-testid="role-form-drawer"
         title={

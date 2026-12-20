@@ -158,6 +158,7 @@ export function OverviewTab({
       <div className="admin-panel">
         <p className="admin-panel-title">{t('adminHealthTitle')}</p>
         <oas-table
+          portal="off"
           ref={tableRef}
           className="admin-health-table"
           row-key="projectId"

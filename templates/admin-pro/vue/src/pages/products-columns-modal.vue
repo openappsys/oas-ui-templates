@@ -62,7 +62,7 @@ function onReset(): void {
 </script>
 
 <template>
-  <oas-modal
+  <oas-modal portal="off"
     data-testid="product-columns-modal"
     id="product-columns-modal"
     :title="t('products.columns.title')"

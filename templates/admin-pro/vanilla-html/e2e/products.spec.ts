@@ -186,6 +186,7 @@ test('设置中心：外观页主题色即时作用于 --oas-color-primary', asy
   await page.getByTestId('settings-tabs').getByText('外观', { exact: true }).click()
   const picker = page.getByTestId('appearance-color')
   await picker.locator('[part="trigger"]').click()
+  // color-picker portal="off"：色板原位渲染（回退态）
   await picker.locator('[part="preset"]').nth(1).click()
   const primary = await page.evaluate(() =>
     document.documentElement.style.getPropertyValue('--oas-color-primary'),

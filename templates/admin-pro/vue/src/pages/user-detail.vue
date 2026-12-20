@@ -44,7 +44,7 @@ const statusTagType = computed(() => (props.user?.status === 'active' ? 'success
 </script>
 
 <template>
-  <oas-modal
+  <oas-modal portal="off"
     data-testid="user-detail-modal"
     no-footer
     :visible="open ? '' : null"
@@ -97,7 +97,7 @@ const statusTagType = computed(() => (props.user?.status === 'active' ? 'success
         <oas-button data-testid="detail-edit" type="primary" @click="emit('edit')">
           {{ t('common.edit') }}
         </oas-button>
-        <oas-popconfirm id="delete-popconfirm" :title="t('users.confirmDelete')" @oas-ok="emit('delete')">
+        <oas-popconfirm portal="off" id="delete-popconfirm" :title="t('users.confirmDelete')" @oas-ok="emit('delete')">
           <oas-button
             data-testid="detail-delete"
             type="danger"

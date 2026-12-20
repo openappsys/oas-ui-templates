@@ -39,7 +39,7 @@ function onListClick(e: Event): void {
 </script>
 
 <template>
-  <oas-drawer
+  <oas-drawer portal="off"
     id="notif-drawer"
     :title="t('header.notification')"
     placement="right"

@@ -34,6 +34,7 @@ function itemActionCell(item: DictItem): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(item.id))
   pop.setAttribute('title', t('dict.confirmDeleteItem'))
   const del = document.createElement('oas-button')
@@ -103,7 +104,7 @@ export function render(el: HTMLElement): () => void {
         </oas-card>
       </div>
 
-      <oas-modal data-testid="dict-type-modal" no-footer>
+      <oas-modal portal="off" portal="off" data-testid="dict-type-modal" no-footer>
         <div class="modal-body">
           <h2 id="dict-type-title">${t('dict.newType')}</h2>
           <oas-form id="dict-type-form" rules='${RULES_TYPE()}'>
@@ -127,7 +128,7 @@ export function render(el: HTMLElement): () => void {
         </div>
       </oas-modal>
 
-      <oas-modal data-testid="dict-item-modal" no-footer>
+      <oas-modal portal="off" portal="off" data-testid="dict-item-modal" no-footer>
         <div class="modal-body">
           <h2 id="dict-item-title">${t('dict.newItem')}</h2>
           <oas-form id="dict-item-form" rules='${RULES_ITEM()}'>

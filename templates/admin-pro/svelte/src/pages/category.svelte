@@ -59,6 +59,7 @@
     edit.setAttribute('icon', 'edit')
     edit.setAttribute('aria-label', tt('common.edit'))
     const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
     pop.setAttribute('data-testid', 'category-del-pop')
     pop.setAttribute('data-del-id', String(row.id))
     pop.setAttribute('title', tt('category.confirmDelete'))
@@ -188,7 +189,7 @@
     </div>
     <div id="category-items-wrap" class:table-hidden={filtered.length === 0}>
       
-      <oas-table
+      <oas-table portal="off"
         bind:this={tableEl}
         data-testid="category-table"
         row-key="id"

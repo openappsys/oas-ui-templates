@@ -127,7 +127,7 @@
 </script>
 
 <div class={`table-wrap${empty ? ' is-empty' : ''}`} id="table-wrap" role="presentation" onclick={onWrapClick}>
-  <oas-table
+  <oas-table portal="off"
     bind:this={tableEl}
     data-testid="users-table"
     row-key="id"

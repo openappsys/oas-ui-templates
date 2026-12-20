@@ -45,7 +45,13 @@ export function ShortcutsHelp({ open, onClose }: { open: boolean; onClose: () =>
     { keys: ['esc'], label: t('shortcutClose') },
   ]
   return (
-    <oas-modal ref={ref} no-footer data-testid="shortcuts-help" title={t('shortcutsTitle')}>
+    <oas-modal
+      portal="off"
+      ref={ref}
+      no-footer
+      data-testid="shortcuts-help"
+      title={t('shortcutsTitle')}
+    >
       <div className="shortcuts-body">
         {rows.map((r) => (
           <div className="shortcut-row" key={r.label}>

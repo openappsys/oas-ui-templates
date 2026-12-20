@@ -32,6 +32,7 @@ function itemActionCell(item: DictItem, t: TFunc): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(item.id))
   pop.setAttribute('title', t('dict.confirmDeleteItem'))
   const del = document.createElement('oas-button')
@@ -246,6 +247,7 @@ export default function DictPage() {
             onClick={onTableWrapClick}
           >
             <oas-table
+              portal="off"
               ref={tableRef}
               data-testid="dict-items-table"
               row-key="id"

@@ -139,6 +139,7 @@ export default function ProductEditPage() {
                 {t('products.category')}
               </label>
               <oas-select
+                portal="off"
                 ref={catRef}
                 id="pf-category"
                 data-testid="pf-category"
@@ -180,6 +181,7 @@ export default function ProductEditPage() {
                 {t('products.form.listedDate')}
               </label>
               <oas-date-picker
+                portal="off"
                 ref={dateRef}
                 id="pf-date"
                 data-testid="pf-date"
@@ -191,6 +193,7 @@ export default function ProductEditPage() {
                 {t('products.form.cover')}
               </label>
               <oas-upload
+                portal="off"
                 id="pf-cover"
                 data-testid="pf-cover"
                 crop-aspect="1:1"

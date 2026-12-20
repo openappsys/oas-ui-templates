@@ -184,7 +184,13 @@ export function FormStepProducts({
         <label className="form-label" htmlFor="form-date">
           {t('form.label.expectDate')}
         </label>
-        <oas-date-picker ref={dateRef} id="form-date" data-testid="form-date" min={today()} />
+        <oas-date-picker
+          portal="off"
+          ref={dateRef}
+          id="form-date"
+          data-testid="form-date"
+          min={today()}
+        />
       </div>
     </div>
   )

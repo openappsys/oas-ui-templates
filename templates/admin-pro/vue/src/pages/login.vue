@@ -85,7 +85,7 @@ const roleOptions = computed(() =>
             :placeholder="t('login.namePlaceholder')"
             @oas-enter="requestSubmit"
           />
-          <oas-select data-testid="login-role" name="role" value="admin" :options="roleOptions" />
+          <oas-select portal="off" data-testid="login-role" name="role" value="admin" :options="roleOptions" />
           <oas-button data-testid="login-submit" type="primary" block @click="requestSubmit">
             {{ t('login.submit') }} <oas-icon name="arrow-right" size="14" />
           </oas-button>
@@ -145,7 +145,7 @@ const roleOptions = computed(() =>
               :placeholder="t('login.namePlaceholder')"
               @oas-enter="requestSubmit"
             />
-            <oas-select data-testid="login-role" name="role" value="admin" :options="roleOptions" />
+            <oas-select portal="off" data-testid="login-role" name="role" value="admin" :options="roleOptions" />
             <oas-button data-testid="login-submit" type="primary" block @click="requestSubmit">
               {{ t('login.submit') }} <oas-icon name="arrow-right" size="14" />
             </oas-button>

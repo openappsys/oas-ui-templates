@@ -139,7 +139,7 @@ export function render(el: HTMLElement): () => void {
         </div>
       </oas-card>
 
-      <oas-modal data-testid="user-form-modal" no-footer>
+      <oas-modal portal="off" portal="off" data-testid="user-form-modal" no-footer>
         <div class="modal-body">
           <h2 id="form-title">${t('users.new')}</h2>
           <oas-form id="user-form" rules='${RULES()}'>
@@ -162,7 +162,7 @@ export function render(el: HTMLElement): () => void {
         </div>
       </oas-modal>
 
-      <oas-modal data-testid="user-detail-modal" no-footer>
+      <oas-modal portal="off" portal="off" data-testid="user-detail-modal" no-footer>
         <div class="modal-body">
           <div class="detail-header">
             <oas-avatar id="detail-avatar" size="48"><span slot="fallback" id="detail-avatar-text"></span></oas-avatar>
@@ -177,7 +177,7 @@ export function render(el: HTMLElement): () => void {
           <div id="detail-perms-list" class="detail-perms-list"></div>
           <oas-space justify="end">
             <oas-button data-testid="detail-edit" type="primary">${t('common.edit')}</oas-button>
-            <oas-popconfirm title="${t('users.confirmDelete')}" id="delete-popconfirm">
+            <oas-popconfirm portal="off" portal="off" title="${t('users.confirmDelete')}" id="delete-popconfirm">
               <oas-button data-testid="detail-delete" type="danger">${t('common.delete')}</oas-button>
             </oas-popconfirm>
           </oas-space>

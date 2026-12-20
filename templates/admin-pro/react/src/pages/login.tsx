@@ -82,7 +82,13 @@ export default function LoginPage() {
             name="name"
             placeholder={t('login.namePlaceholder')}
           />
-          <oas-select data-testid="login-role" name="role" value="admin" options={roleOptions} />
+          <oas-select
+            portal="off"
+            data-testid="login-role"
+            name="role"
+            value="admin"
+            options={roleOptions}
+          />
           <oas-button data-testid="login-submit" type="primary" block onClick={requestSubmit}>
             {t('login.submit')} <oas-icon name="arrow-right" size="14" />
           </oas-button>

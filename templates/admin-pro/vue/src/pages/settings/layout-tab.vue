@@ -167,7 +167,7 @@ const routerModeOptions = computed(() => {
         <div class="setting-label">{{ t('settings.general.routerModeLabel') }}</div>
         <div class="setting-hint">{{ t('settings.general.routerModeHint') }}</div>
       </div>
-      <oas-select
+      <oas-select portal="off"
         data-testid="router-mode"
         :value="mode"
         :options="routerModeOptions"

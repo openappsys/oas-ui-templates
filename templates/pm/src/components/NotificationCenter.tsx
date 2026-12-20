@@ -161,7 +161,7 @@ export function NotificationPanel({
 
   const empty = rows !== undefined && rows.length === 0
   return (
-    <oas-drawer ref={drawerRef} no-footer data-testid="notify-drawer">
+    <oas-drawer portal="off" ref={drawerRef} no-footer data-testid="notify-drawer">
       <div className="notify-panel">
         <div className="notify-head">
           <h2 className="notify-heading">{t('notifyTitle')}</h2>

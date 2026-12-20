@@ -245,7 +245,7 @@ function draw(el: HTMLElement): () => void {
           <div class="setting-label">${t('settings.appearance.primaryLabel')}</div>
           <div class="setting-hint">${t('settings.appearance.primaryHint')}</div>
         </div>
-        <oas-color-picker data-testid="appearance-color" id="appearance-color" value="${readColor()}"></oas-color-picker>
+        <oas-color-picker portal="off" portal="off" data-testid="appearance-color" id="appearance-color" value="${readColor()}"></oas-color-picker>
       </div>
       <div class="setting-row">
         <div>

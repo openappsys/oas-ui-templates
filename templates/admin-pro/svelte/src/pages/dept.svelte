@@ -297,7 +297,7 @@
     </oas-card>
   </oas-splitter>
 
-  <oas-drawer
+  <oas-drawer portal="off"
     bind:this={drawerEl}
     data-testid="dept-form-drawer"
     title={drawerTitle}
@@ -322,7 +322,7 @@
         </div>
         <div class="form-field">
           <label class="form-label" for="df-parent">{tt('dept.form.parent')}</label>
-          <oas-tree-select bind:this={parentEl} id="df-parent" data-testid="df-parent" placeholder={tt('dept.placeholder.top')}>
+          <oas-tree-select portal="off" bind:this={parentEl} id="df-parent" data-testid="df-parent" placeholder={tt('dept.placeholder.top')}>
           </oas-tree-select>
         </div>
         <div class="form-field">

@@ -119,7 +119,7 @@ export function render(el: HTMLElement): () => void {
           </div>
         </div>
       </oas-card>
-      <oas-modal data-testid="logs-detail" id="logs-detail" title="${t('logs.detailTitle')}" no-footer>
+      <oas-modal portal="off" portal="off" data-testid="logs-detail" id="logs-detail" title="${t('logs.detailTitle')}" no-footer>
         <div class="logs-detail-body" id="logs-detail-body"></div>
       </oas-modal>
     </div>`

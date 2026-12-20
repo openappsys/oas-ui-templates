@@ -53,7 +53,7 @@ const delTitle = computed(() => t('products.batch.confirmDelete', { count: props
       >
         {{ t('products.batch.list') }}
       </oas-button>
-      <oas-popconfirm
+      <oas-popconfirm portal="off"
         data-testid="product-batch-del-pop"
         id="product-batch-del-pop"
         :title="delTitle"

@@ -1623,7 +1623,7 @@ function Workspace({
       </div>
 
       {/* 新建 Issue */}
-      <oas-modal ref={createRef} no-footer data-testid="modal-create">
+      <oas-modal portal="off" ref={createRef} no-footer data-testid="modal-create">
         <div className="create-body">
           <div className="create-field">
             <label htmlFor="create-title">{t('title')}</label>
@@ -1726,7 +1726,7 @@ function Workspace({
       )}
 
       {/* 保存视图 */}
-      <oas-modal ref={saveViewRef} no-footer data-testid="modal-save-view">
+      <oas-modal portal="off" ref={saveViewRef} no-footer data-testid="modal-save-view">
         <div className="create-body">
           <div className="create-field">
             <label htmlFor="save-view-name">{t('viewName')}</label>
@@ -1751,7 +1751,7 @@ function Workspace({
       </oas-modal>
 
       {/* 查看全部成员：1000 人目录不铺进侧栏，走可搜索多选 */}
-      <oas-modal ref={memberPickerRef} no-footer data-testid="member-picker-modal">
+      <oas-modal portal="off" ref={memberPickerRef} no-footer data-testid="member-picker-modal">
         <div className="member-picker">
           <h2 className="profile-title">{t('viewAllMembers')}</h2>
           <p className="profile-hint">{t('memberPickerHint')}</p>
@@ -1802,6 +1802,7 @@ function Workspace({
       {/* 身份切换（Dexie 演示模式专用；API 模式换人 = 换 token，走登出） */}
       {!apiMode && (
         <oas-modal
+          portal="off"
           ref={userPickRef}
           title={t('paletteSwitchUser')}
           no-footer
@@ -1849,7 +1850,7 @@ function Workspace({
       <ShortcutsHelp open={helpOpen} onClose={() => setHelpOpen(false)} />
 
       {/* 关于 */}
-      <oas-modal ref={aboutRef} no-footer data-testid="modal-about">
+      <oas-modal portal="off" ref={aboutRef} no-footer data-testid="modal-about">
         <div className="about-body">
           <span className="about-logo">OAS</span>
           <p className="about-name">OAS PM</p>

@@ -194,7 +194,7 @@ function onTabChange(e: Event): void {
           @oas-clear="onSearchClear"
         />
       </div>
-      <oas-tabs
+      <oas-tabs portal="off"
         data-testid="orders-tabs"
         id="orders-tabs"
         :active="status"

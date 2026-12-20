@@ -108,7 +108,7 @@ async function onSubmit(e: Event): Promise<void> {
 </script>
 
 <template>
-  <oas-modal
+  <oas-modal portal="off"
     data-testid="category-modal"
     no-footer
     :visible="open ? '' : null"

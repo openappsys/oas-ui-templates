@@ -69,6 +69,7 @@ function actionCell(row: RoleRow): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = tt('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(row.id))
   pop.setAttribute('title', tt('roles.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -151,7 +152,7 @@ function onFormSaved(): void {
     </div>
     <oas-card class="list-card" :title="t('roles.list')">
       <div class="table-wrap">
-        <oas-table
+        <oas-table portal="off"
           data-testid="roles-table"
           row-key="id"
           :empty-text="t('roles.empty')"

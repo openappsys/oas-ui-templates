@@ -78,6 +78,7 @@ export function NotificationsDrawer({
 
   return (
     <oas-drawer
+      portal="off"
       id="notif-drawer"
       ref={drawerRef as React.Ref<HTMLElement>}
       title={t('header.notification')}

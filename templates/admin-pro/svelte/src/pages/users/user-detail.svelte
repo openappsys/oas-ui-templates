@@ -42,7 +42,7 @@
   }
 </script>
 
-<oas-modal
+<oas-modal portal="off"
   data-testid="user-detail-modal"
   no-footer
   visible={open ? '' : null}
@@ -99,7 +99,7 @@
       <oas-button data-testid="detail-edit" type="primary" onclick={() => onEdit()}>
         {tt('common.edit')}
       </oas-button>
-      <oas-popconfirm title={tt('users.confirmDelete')} id="delete-popconfirm" onoas-ok={() => onDelete()}>
+      <oas-popconfirm portal="off" title={tt('users.confirmDelete')} id="delete-popconfirm" onoas-ok={() => onDelete()}>
         <oas-button
           data-testid="detail-delete"
           type="danger"

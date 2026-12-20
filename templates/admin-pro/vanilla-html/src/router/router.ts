@@ -7,8 +7,7 @@ import { progress } from '../components/progress'
 import { reportError } from '../error'
 
 export type GuardResult =
-  | { ok: true; path: string }
-  | { ok: false; reason: 'login' | 'forbidden' | 'not-found' }
+  { ok: true; path: string } | { ok: false; reason: 'login' | 'forbidden' | 'not-found' }
 
 export function parseHash(hash: string): string {
   const path = hash.replace(/^#/, '')

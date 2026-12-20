@@ -240,6 +240,7 @@ export default function DashboardPage() {
             value={range}
           />
           <oas-chart
+            portal="off"
             id="chart-trend"
             className="chart"
             type="area"
@@ -250,6 +251,7 @@ export default function DashboardPage() {
         </oas-card>
         <oas-card title={t('dashboard.ordersTitle')}>
           <oas-chart
+            portal="off"
             id="chart-orders"
             className="chart"
             type="donut"
@@ -296,6 +298,7 @@ export default function DashboardPage() {
             {t('dashboard.viewAll')} <oas-icon name="chevron-right" size="12" />
           </button>
           <oas-table
+            portal="off"
             data-testid="orders-table"
             row-key="id"
             columns={orderColumns}

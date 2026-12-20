@@ -88,6 +88,7 @@ export function OrdersDrawer({ open, row, onClose, onApplyFlow }: OrdersDrawerPr
 
   return (
     <oas-drawer
+      portal="off"
       ref={drawerRef}
       data-testid="order-drawer"
       title={t('orders.detailTitle')}

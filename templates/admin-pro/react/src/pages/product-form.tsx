@@ -163,6 +163,7 @@ export function ProductForm({
             {t('products.category')}
           </label>
           <oas-select
+            portal="off"
             ref={catRef}
             id="pf-category"
             data-testid="pf-category"
@@ -202,6 +203,7 @@ export function ProductForm({
             {t('products.form.listedDate')}
           </label>
           <oas-date-picker
+            portal="off"
             ref={dateRef}
             id="pf-date"
             data-testid="pf-date"
@@ -213,6 +215,7 @@ export function ProductForm({
             {t('products.form.cover')}
           </label>
           <oas-upload
+            portal="off"
             ref={uploadRef}
             id="pf-cover"
             data-testid="pf-cover"
@@ -237,6 +240,7 @@ export function ProductForm({
 
   return mode === 'dialog' ? (
     <oas-modal
+      portal="off"
       ref={surfaceRef}
       data-testid="product-dialog"
       id="product-surface"
@@ -250,6 +254,7 @@ export function ProductForm({
     </oas-modal>
   ) : (
     <oas-drawer
+      portal="off"
       ref={surfaceRef}
       data-testid="product-drawer"
       id="product-surface"

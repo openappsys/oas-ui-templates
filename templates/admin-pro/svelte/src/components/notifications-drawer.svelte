@@ -36,7 +36,7 @@
   }
 </script>
 
-<oas-drawer
+<oas-drawer portal="off"
   id="notif-drawer"
   title={tt('header.notification')}
   placement="right"

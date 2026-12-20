@@ -165,7 +165,7 @@ async function onSubmit(e: Event): Promise<void> {
 </script>
 
 <template>
-  <oas-drawer
+  <oas-drawer portal="off"
     data-testid="dept-form-drawer"
     :title="title"
     placement="right"
@@ -185,7 +185,7 @@ async function onSubmit(e: Event): Promise<void> {
         </div>
         <div class="form-field">
           <label class="form-label" for="df-parent">{{ t('dept.form.parent') }}</label>
-          <oas-tree-select
+          <oas-tree-select portal="off"
             ref="parentRef"
             id="df-parent"
             data-testid="df-parent"

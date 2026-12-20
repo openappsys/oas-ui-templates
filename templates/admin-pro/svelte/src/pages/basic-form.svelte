@@ -82,13 +82,13 @@
     <oas-form bind:this={formEl} id="basic-form" rules={rulesJSON(tt)} onoas-submit={onFormSubmit}>
       <div class="form-grid form-grid--2col">
         <oas-input name="name" label={tt('basic.name')} placeholder={tt('basic.name')}></oas-input>
-        <oas-select
+        <oas-select portal="off"
           name="category"
           label={tt('basic.category')}
           options={JSON.stringify(catOptions(tt))}
           placeholder={tt('basic.category')}
         ></oas-select>
-        <oas-select
+        <oas-select portal="off"
           name="status"
           label={tt('basic.status')}
           options={JSON.stringify(statusOptions(tt))}
@@ -99,8 +99,8 @@
         <oas-input name="contact" label={tt('basic.contact')} placeholder={tt('basic.contact')}></oas-input>
         <oas-textarea {...textareaAttrs}></oas-textarea>
         <oas-switch name="notify" label={tt('basic.notify')}></oas-switch>
-        <oas-date-picker {...datePickerAttrs}></oas-date-picker>
-        <oas-upload {...uploadAttrs}></oas-upload>
+        <oas-date-picker portal="off" {...datePickerAttrs}></oas-date-picker>
+        <oas-upload portal="off" {...uploadAttrs}></oas-upload>
       </div>
       <oas-space>
         

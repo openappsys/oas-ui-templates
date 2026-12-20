@@ -210,7 +210,7 @@
   </div>
   <div class="form-field">
     <label class="form-label" for="form-date">{tt('form.label.expectDate')}</label>
-    <oas-date-picker id="form-date" data-testid="form-date" {...dateAttrs}></oas-date-picker>
+    <oas-date-picker portal="off" id="form-date" data-testid="form-date" {...dateAttrs}></oas-date-picker>
   </div>
 </div>
 

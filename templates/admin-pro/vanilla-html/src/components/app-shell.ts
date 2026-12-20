@@ -121,14 +121,14 @@ function groupMenuItems(activePath: string, includeHref: boolean): string {
 function menuHTML(vertical: boolean, activePath: string): string {
   const { style } = navConfig()
   if (style === 'menubar') {
-    return `<oas-menubar id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${groupMenuItems(activePath, false)}'></oas-menubar>`
+    return `<oas-menubar portal="off" id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${groupMenuItems(activePath, false)}'></oas-menubar>`
   }
   if (style === 'navigation') {
     return `<oas-navigation-menu id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${groupMenuItems(activePath, true)}'></oas-navigation-menu>`
   }
   const collapsed = readSidebarCollapsed()
   const accordion = readSidebarAccordion() ? ' accordion' : ''
-  return `<oas-sider id="nav-sider"><oas-sidebar id="nav"${accordion} items='${sidebarItems()}'${collapsed ? ' collapsed' : ''}></oas-sidebar></oas-sider>`
+  return `<oas-sider id="nav-sider"><oas-sidebar portal="off" id="nav"${accordion} items='${sidebarItems()}'${collapsed ? ' collapsed' : ''}></oas-sidebar></oas-sider>`
 }
 
 function userMenuItems(): string {
@@ -252,7 +252,7 @@ export function mountApp(root: HTMLElement): void {
             <oas-icon size="18" class="fs-compress">${COMPRESS_ICON}</oas-icon>
           </button>
           <button id="theme-toggle" class="theme-dot" type="button" title="${t('header.theme')}" aria-label="${t('header.theme')}"></button>
-          <oas-dropdown id="lang-menu" placement="bottom" arrow-point-at-center trigger="hover click" value="${currentLocale()}" items='${LANG_ITEMS}'>
+          <oas-dropdown portal="off" portal="off" id="lang-menu" placement="bottom" arrow-point-at-center trigger="hover click" value="${currentLocale()}" items='${LANG_ITEMS}'>
             <button id="lang-toggle" class="icon-btn" type="button" title="${t('cmd.locale')}" aria-label="${t('cmd.locale')}" aria-haspopup="menu">
               <oas-icon size="18">${GLOBE_ICON}</oas-icon>
             </button>
@@ -262,7 +262,7 @@ export function mountApp(root: HTMLElement): void {
               <oas-icon size="18">${BELL_ICON}</oas-icon>
             </button>
           </oas-badge>
-          <oas-dropdown id="user-menu" placement="bottom" arrow-point-at-center trigger="hover click" items='${userMenuItems()}'>
+          <oas-dropdown portal="off" portal="off" id="user-menu" placement="bottom" arrow-point-at-center trigger="hover click" items='${userMenuItems()}'>
             <oas-avatar id="user-avatar" size="28" aria-label="${t('header.userMenu')}" aria-haspopup="menu"></oas-avatar>
           </oas-dropdown>
         </header>
@@ -270,15 +270,15 @@ export function mountApp(root: HTMLElement): void {
         ${navConfig().position !== 'top' && navConfig().position !== 'top-head' ? `<div slot="sider" class="nav-sider">${menuHTML(true, currentPath())}</div>` : ''}
         <div slot="content" class="content-col">
           <div class="tabs-bar">
-            <oas-tabs id="page-tabs" data-testid="page-tabs" type="card" hide-content context-menu></oas-tabs>
+            <oas-tabs portal="off" id="page-tabs" data-testid="page-tabs" type="card" hide-content context-menu></oas-tabs>
           </div>
           <div class="crumbs-bar"><oas-breadcrumb id="crumbs"></oas-breadcrumb></div>
           <main id="view"></main>
           <footer class="app-foot">${t('app.footer')}</footer>
         </div>
       </oas-layout>
-    <oas-command id="command" hotkey="false"></oas-command>
-    <oas-drawer id="notif-drawer" title="${t('header.notification')}" placement="right" size="medium" no-footer>
+    <oas-command portal="off" portal="off" id="command" hotkey="false"></oas-command>
+    <oas-drawer portal="off" portal="off" id="notif-drawer" title="${t('header.notification')}" placement="right" size="medium" no-footer>
       <div class="notif-content">
         <div id="notif-list" class="notif-list"></div>
         <div class="notif-foot">
@@ -352,7 +352,7 @@ export function mountApp(root: HTMLElement): void {
     const isMenuBar = menuStyle() === 'menubar'
     const items = groupMenuItems(currentPath(), !isMenuBar)
     menuPopover.innerHTML = isMenuBar
-      ? `<oas-menubar id="nav-popover" orientation="vertical" trigger="click" items='${items}'></oas-menubar>`
+      ? `<oas-menubar portal="off" id="nav-popover" orientation="vertical" trigger="click" items='${items}'></oas-menubar>`
       : `<oas-navigation-menu id="nav-popover" orientation="vertical" items='${items}'></oas-navigation-menu>`
     const nav = popoverNav()
     nav.addEventListener('oas-select', (e) => {

@@ -110,7 +110,7 @@ defineExpose({ resetPage, clearFilterValues })
 </script>
 
 <template>
-  <oas-table
+  <oas-table portal="off"
     ref="tableRef"
     data-testid="users-table"
     row-key="id"

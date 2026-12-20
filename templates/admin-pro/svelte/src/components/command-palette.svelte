@@ -84,7 +84,7 @@
 </script>
 
 <!-- open 用存在性语义：oas-command 无同名 DOM 访问器——true→空串属性、false→移除属性（全壳布尔属性同理） -->
-<oas-command
+<oas-command portal="off"
   id="command"
   hotkey="false"
   close-on-select="false"

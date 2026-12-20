@@ -165,7 +165,7 @@ export function render(el: HTMLElement): () => void {
         </div>
       </oas-card>
 
-      <oas-drawer data-testid="order-drawer" title="${t('orders.detailTitle')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" portal="off" data-testid="order-drawer" title="${t('orders.detailTitle')}" placement="right" size="medium" no-footer>
         <div class="order-detail">
           <div class="order-detail-head">
             <div>

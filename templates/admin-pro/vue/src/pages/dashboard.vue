@@ -247,7 +247,7 @@ function viewAllOrders(): void {
           :value="range"
           @oas-change="onRangeChange"
         />
-        <oas-chart
+        <oas-chart portal="off"
           id="chart-trend"
           class="chart"
           type="area"
@@ -257,7 +257,7 @@ function viewAllOrders(): void {
         />
       </oas-card>
       <oas-card :title="t('dashboard.ordersTitle')">
-        <oas-chart
+        <oas-chart portal="off"
           id="chart-orders"
           class="chart"
           type="donut"
@@ -293,7 +293,7 @@ function viewAllOrders(): void {
         <button id="orders-view-all" class="link-btn" slot="extra" @click="viewAllOrders">
           {{ t('dashboard.viewAll') }} <oas-icon name="chevron-right" size="12" />
         </button>
-        <oas-table
+        <oas-table portal="off"
           data-testid="orders-table"
           row-key="id"
           :columns="orderColumns"

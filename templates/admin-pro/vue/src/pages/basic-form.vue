@@ -71,13 +71,13 @@ function onSubmitClick(): void {
       <oas-form id="basic-form" ref="formRef" :rules="rules" @oas-submit="onSubmit">
         <div class="form-grid form-grid--2col">
           <oas-input name="name" :label="t('basic.name')" :placeholder="t('basic.name')" />
-          <oas-select
+          <oas-select portal="off"
             name="category"
             :label="t('basic.category')"
             :options="catOptions"
             :placeholder="t('basic.category')"
           />
-          <oas-select
+          <oas-select portal="off"
             name="status"
             :label="t('basic.status')"
             :options="statusOptions"
@@ -88,8 +88,8 @@ function onSubmitClick(): void {
           <oas-input name="contact" :label="t('basic.contact')" :placeholder="t('basic.contact')" />
           <oas-textarea name="desc" :label="t('basic.desc')" />
           <oas-switch name="notify" :label="t('basic.notify')" />
-          <oas-date-picker name="due" :label="t('basic.days')" />
-          <oas-upload name="file" :label="t('basic.contact')" />
+          <oas-date-picker portal="off" name="due" :label="t('basic.days')" />
+          <oas-upload portal="off" name="file" :label="t('basic.contact')" />
         </div>
         <oas-space>
           <oas-button type="primary" data-action="submit" @click="onSubmitClick">

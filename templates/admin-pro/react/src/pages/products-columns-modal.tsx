@@ -74,6 +74,7 @@ export function ProductsColumnsModal({
 
   return (
     <oas-modal
+      portal="off"
       ref={modalRef}
       data-testid="product-columns-modal"
       id="product-columns-modal"

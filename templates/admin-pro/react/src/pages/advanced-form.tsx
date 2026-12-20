@@ -83,7 +83,7 @@ export default function AdvancedFormPage() {
               <oas-input name="creditCode" placeholder={t('adv.creditCodePh')} />
             </oas-form-item>
             <oas-form-item label={t('adv.founded')}>
-              <oas-date-picker placeholder={t('adv.foundedPh')} />
+              <oas-date-picker portal="off" placeholder={t('adv.foundedPh')} />
             </oas-form-item>
             <oas-form-item label={t('adv.staff')}>
               <oas-slider
@@ -101,6 +101,7 @@ export default function AdvancedFormPage() {
           <div className="adv-grid">
             <oas-form-item label={t('adv.phone')}>
               <oas-auto-complete
+                portal="off"
                 name="phone"
                 placeholder={t('adv.phonePh')}
                 options={JSON.stringify(data.phones)}
@@ -108,6 +109,7 @@ export default function AdvancedFormPage() {
             </oas-form-item>
             <oas-form-item label={t('adv.address')}>
               <oas-cascader
+                portal="off"
                 placeholder={t('adv.addressPh')}
                 options={JSON.stringify(data.regions)}
               />
@@ -124,6 +126,7 @@ export default function AdvancedFormPage() {
           <div className="adv-grid">
             <oas-form-item label={t('adv.category')} required>
               <oas-combobox
+                portal="off"
                 name="category"
                 placeholder={t('adv.categoryPh')}
                 options={catOptions}
@@ -137,6 +140,7 @@ export default function AdvancedFormPage() {
             </oas-form-item>
             <oas-form-item label={t('adv.region')}>
               <oas-tree-select
+                portal="off"
                 placeholder={t('adv.regionPh')}
                 options={JSON.stringify(data.treeRegions)}
               />

@@ -70,15 +70,15 @@
     </div>
     <div class="board-charts">
       <oas-card class="chart-card" title={tt('board.monthRevenue')}>
-        <oas-chart {...{ type: 'bar', data: monthBar, 'aria-label': tt('board.monthRevenue') }}>
+        <oas-chart portal="off" {...{ type: 'bar', data: monthBar, 'aria-label': tt('board.monthRevenue') }}>
         </oas-chart>
       </oas-card>
       <oas-card class="chart-card" title={tt('board.categoryShare')}>
-        <oas-chart {...{ type: 'pie', data: pie, 'aria-label': tt('board.categoryShare') }}>
+        <oas-chart portal="off" {...{ type: 'pie', data: pie, 'aria-label': tt('board.categoryShare') }}>
         </oas-chart>
       </oas-card>
       <oas-card class="chart-card chart-card--wide" title={tt('board.channelTrend')}>
-        <oas-chart
+        <oas-chart portal="off"
           {...{
             type: 'stacked-bar',
             options: '{"showLegend":true}',

@@ -136,7 +136,7 @@ async function onSubmit(e: Event): Promise<void> {
 </script>
 
 <template>
-  <oas-modal
+  <oas-modal portal="off"
     data-testid="user-form-modal"
     no-footer
     :visible="open ? '' : null"
@@ -148,8 +148,8 @@ async function onSubmit(e: Event): Promise<void> {
         <div class="form-grid">
           <oas-input ref="nameRef" data-testid="field-name" name="name" :placeholder="t('users.name')" />
           <oas-input ref="emailRef" data-testid="field-email" name="email" :placeholder="t('users.email')" />
-          <oas-select ref="roleRef" data-testid="field-role" name="roleId" :options="roleOptions" />
-          <oas-select ref="statusRef" data-testid="field-status" name="status" :options="statusOptions" />
+          <oas-select portal="off" ref="roleRef" data-testid="field-role" name="roleId" :options="roleOptions" />
+          <oas-select portal="off" ref="statusRef" data-testid="field-status" name="status" :options="statusOptions" />
         </div>
         <div class="form-actions">
           <oas-space justify="end">

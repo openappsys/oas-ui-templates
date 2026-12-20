@@ -223,7 +223,7 @@
       <div class="setting-label">{tt('settings.appearance.primaryLabel')}</div>
       <div class="setting-hint">{tt('settings.appearance.primaryHint')}</div>
     </div>
-    <oas-color-picker
+    <oas-color-picker portal="off"
       id="appearance-color"
       data-testid="appearance-color"
       value={color}

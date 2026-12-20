@@ -64,7 +64,13 @@ export function UserDetail({
   }, [])
 
   return (
-    <oas-modal ref={surfaceRef} data-testid="user-detail-modal" no-footer visible={open}>
+    <oas-modal
+      portal="off"
+      ref={surfaceRef}
+      data-testid="user-detail-modal"
+      no-footer
+      visible={open}
+    >
       <div className="modal-body">
         <div className="detail-header">
           <oas-avatar id="detail-avatar" size="48">
@@ -123,6 +129,7 @@ export function UserDetail({
             {t('common.edit')}
           </oas-button>
           <oas-popconfirm
+            portal="off"
             ref={popconfirmRef}
             title={t('users.confirmDelete')}
             id="delete-popconfirm"

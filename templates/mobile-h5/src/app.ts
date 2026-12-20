@@ -244,7 +244,7 @@ export function mountApp(root: HTMLElement): void {
         <div class="menu-foot">oas-ui · v0.1.0</div>
       </nav>
     </oas-drawer>
-    <oas-bottom-sheet id="publish-sheet" data-testid="publish-sheet" max-height="80vh">
+    <oas-bottom-sheet id="publish-sheet" data-testid="publish-sheet" max-height="80vh" keyboard-aware="off" portal="off">
       <div class="sheet-form">
         <oas-input
           data-testid="publish-title"

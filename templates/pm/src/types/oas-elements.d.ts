@@ -12,6 +12,10 @@ declare module 'react' {
         'menu-button'?: boolean | string
       }
       'oas-dropdown': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         open?: boolean | string
         value?: string
         placement?: string
@@ -113,6 +117,10 @@ declare module 'react' {
         'baseline-id'?: string
       }
       'oas-modal': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         title?: string
         'no-footer'?: boolean | string
         visible?: boolean | string
@@ -136,9 +144,15 @@ declare module 'react' {
         required?: boolean | string
       }
       'oas-chart': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         type?: string
       }
       'oas-kanban': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         /** 列折叠 opt-in（2.6.8）：在场布尔，列头出现折叠钮 */
         collapsible?: string
         /** 宿主受控折叠集合（JSON 字符串数组，列 key） */
@@ -155,9 +169,13 @@ declare module 'react' {
         datetime?: string
       }
       'oas-drawer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         visible?: boolean | string
         placement?: string
         width?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
       }
       'oas-textarea': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
         value?: string
@@ -168,6 +186,10 @@ declare module 'react' {
         size?: string
       }
       'oas-tabs': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         'tab-position'?: string
         size?: string
         type?: string
@@ -185,13 +207,21 @@ declare module 'react' {
         title?: string
       }
       'oas-table': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         columns?: unknown
         data?: unknown
         'row-key'?: string
+        /** 浮层挂载开关：off 回退原位渲染（过滤面板等默认 portal="on"） */
+        portal?: string
       }
       'oas-popconfirm': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         title?: string
         trigger?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
       }
       'oas-alert': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
         type?: string
@@ -210,6 +240,10 @@ declare module 'react' {
         placeholder?: string
       }
       'oas-select': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         value?: string
         placeholder?: string
         multiple?: boolean | string
@@ -254,12 +288,16 @@ declare module 'react' {
         size?: string
       }
       'oas-command': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         open?: boolean | string
         'should-filter'?: boolean | string
         placeholder?: string
         hotkey?: string
       }
       'oas-sidebar': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         'hide-toggle'?: boolean | string
         'active-by-group'?: string
         shortcut?: boolean | string
@@ -273,11 +311,19 @@ declare module 'react' {
         'first-day-of-week'?: number | string
       }
       'oas-date-picker': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         type?: string
         clearable?: boolean | string
         placeholder?: string
       }
       'oas-time-picker': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
+        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
+        portal?: string
         value?: string
         placeholder?: string
         disabled?: boolean | string

@@ -56,6 +56,7 @@ function itemActionCell(item: DictItem): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = tt('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(item.id))
   pop.setAttribute('title', tt('dict.confirmDeleteItem'))
   const del = document.createElement('oas-button')
@@ -219,7 +220,7 @@ function onItemSaved(): void {
           </div>
         </div>
         <div :hidden="!selectedType">
-          <oas-table
+          <oas-table portal="off"
             data-testid="dict-items-table"
             row-key="id"
             :class="{ 'table-hidden': itemsEmpty }"

@@ -32,7 +32,7 @@ const levelTag = computed(() => (props.entry ? LEVEL_TAG[props.entry.level] : 'd
 </script>
 
 <template>
-  <oas-modal
+  <oas-modal portal="off"
     data-testid="logs-detail"
     id="logs-detail"
     :title="t('logs.detailTitle')"

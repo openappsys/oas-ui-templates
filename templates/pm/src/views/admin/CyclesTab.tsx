@@ -289,6 +289,7 @@ export function CyclesTab({ lang }: { lang: Lang }) {
           }
 
           const pop = document.createElement('oas-popconfirm')
+          pop.setAttribute('portal', 'off')
           // 确认文案带影响面：该迭代下的工作项数量（row.total 来自表格数据）
           const workItems = Number(row.total ?? 0)
           pop.setAttribute(
@@ -346,6 +347,7 @@ export function CyclesTab({ lang }: { lang: Lang }) {
       )}
       <div className="admin-panel">
         <oas-table
+          portal="off"
           ref={tableRef}
           className="admin-crud-table"
           row-key="id"
@@ -354,7 +356,7 @@ export function CyclesTab({ lang }: { lang: Lang }) {
         />
       </div>
 
-      <oas-modal ref={modalRef} no-footer data-testid="admin-cycle-modal">
+      <oas-modal portal="off" ref={modalRef} no-footer data-testid="admin-cycle-modal">
         <div className="create-body">
           <div className="create-field">
             <label htmlFor="admin-cycle-name">{t('adminColName')}</label>
@@ -409,6 +411,7 @@ export function CyclesTab({ lang }: { lang: Lang }) {
       </oas-modal>
 
       <oas-modal
+        portal="off"
         ref={closeRef}
         title={t('adminCycleCloseTitle')}
         no-footer

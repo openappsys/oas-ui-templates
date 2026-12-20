@@ -17,14 +17,14 @@
     "@oas-ui/icons": "^2.7.1",
     "@oas-ui/theme": "^2.7.1",
     "@oas-ui/ui": "^2.7.1",
-    "maplibre-gl": "^6.18.0"
+    "maplibre-gl": "^6.23.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
+    "@playwright/test": "^1.66.1",
     "@types/geojson": "^7946.0.16",
-    "happy-dom": "^21.0.1",
-    "typescript": "7.1.0-beta",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.4"
+    "happy-dom": "^21.0.4",
+    "typescript": "7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

@@ -227,6 +227,7 @@ export function ProjectsTab({
             if (p) openMembersRef.current(p)
           })
           const pop = document.createElement('oas-popconfirm')
+          pop.setAttribute('portal', 'off')
           pop.setAttribute('title', t('adminDeleteConfirm'))
           const del = document.createElement('oas-button')
           del.setAttribute('type', 'danger')
@@ -272,6 +273,7 @@ export function ProjectsTab({
       )}
       <div className="admin-panel">
         <oas-table
+          portal="off"
           ref={tableRef}
           className="admin-crud-table"
           row-key="id"
@@ -280,7 +282,7 @@ export function ProjectsTab({
         />
       </div>
 
-      <oas-modal ref={modalRef} no-footer data-testid="admin-project-modal">
+      <oas-modal portal="off" ref={modalRef} no-footer data-testid="admin-project-modal">
         <div className="create-body">
           <div className="create-field">
             <label htmlFor="admin-project-name">{t('adminColName')}</label>
@@ -327,7 +329,12 @@ export function ProjectsTab({
       </oas-modal>
 
       {/* 项目成员：负责人候选/成员筛选只看项目成员；工作区目录可搜索 */}
-      <oas-modal ref={memberModalRef} no-footer data-testid="admin-project-members-modal">
+      <oas-modal
+        portal="off"
+        ref={memberModalRef}
+        no-footer
+        data-testid="admin-project-members-modal"
+      >
         <div className="create-body">
           <h2 className="profile-title">{t('projectMembers')}</h2>
           <p className="profile-hint">{t('projectMembersHint')}</p>

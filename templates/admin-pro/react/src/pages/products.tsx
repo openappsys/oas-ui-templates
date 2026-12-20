@@ -237,6 +237,7 @@ export default function ProductsPage() {
           prefix-icon="search"
         />
         <oas-select
+          portal="off"
           ref={categoryRef}
           data-testid="product-category"
           placeholder={t('products.category')}

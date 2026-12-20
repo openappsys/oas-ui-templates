@@ -79,6 +79,7 @@ export function DataTab() {
             <div className="setting-hint">{t('settings.general.pageSizeHint')}</div>
           </div>
           <oas-select
+            portal="off"
             ref={pageSizeRef}
             data-testid="page-size"
             value={pageSize}

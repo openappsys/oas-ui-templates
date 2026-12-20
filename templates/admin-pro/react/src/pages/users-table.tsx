@@ -116,6 +116,7 @@ export function UsersTable({
       onClick={onWrapClick}
     >
       <oas-table
+        portal="off"
         ref={tableRef}
         data-testid="users-table"
         row-key="id"

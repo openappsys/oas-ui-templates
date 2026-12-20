@@ -110,6 +110,7 @@
     edit.setAttribute('type', 'text')
     edit.textContent = t('common.edit')
     const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
     pop.setAttribute('data-del', String(item.id))
     pop.setAttribute('title', t('dict.confirmDeleteItem'))
     const del = document.createElement('oas-button')
@@ -287,7 +288,7 @@
         bind:this={itemsWrapEl}
         onclick={onTableWrapClick}
       >
-        <oas-table data-testid="dict-items-table" {...{ 'row-key': 'id', ...tableAttrs }}>
+        <oas-table portal="off" data-testid="dict-items-table" {...{ 'row-key': 'id', ...tableAttrs }}>
         </oas-table>
       </div>
     </oas-card>

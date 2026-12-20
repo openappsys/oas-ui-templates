@@ -2,8 +2,7 @@ import { hasAccess, type User } from '../store/session'
 import { appRoutes } from './routes'
 
 export type GuardResult =
-  | { ok: true; path: string }
-  | { ok: false; reason: 'login' | 'forbidden' | 'not-found' }
+  { ok: true; path: string } | { ok: false; reason: 'login' | 'forbidden' | 'not-found' }
 
 export function guard(path: string, user: User | null): GuardResult {
   if (path !== '/login' && !user) return { ok: false, reason: 'login' }

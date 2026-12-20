@@ -167,13 +167,7 @@ export interface Activity {
 }
 
 export type NotificationType =
-  | 'mention'
-  | 'assigned'
-  | 'comment'
-  | 'status'
-  | 'cycle'
-  | 'review'
-  | 'system'
+  'mention' | 'assigned' | 'comment' | 'status' | 'cycle' | 'review' | 'system'
 
 /** 站内通知：接收者视角的一行，读态由 readAt 表达（null = 未读） */
 export interface Notification {

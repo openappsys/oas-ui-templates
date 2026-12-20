@@ -163,7 +163,7 @@
   <div slot="content" class="content-col">
     <TabsBar />
     <div class="crumbs-bar">
-      <oas-breadcrumb id="crumbs" items={crumbs}></oas-breadcrumb>
+      <oas-breadcrumb portal="off" id="crumbs" items={crumbs}></oas-breadcrumb>
     </div>
     {#key activePath}
       <main id="view" class:page-enter={pageEnter}>

@@ -299,7 +299,7 @@
         value={range}
         onoas-change={onRangeChange}
       ></oas-segmented>
-      <oas-chart
+      <oas-chart portal="off"
         bind:this={trendChartEl}
         id="chart-trend"
         class="chart"
@@ -308,7 +308,7 @@
       ></oas-chart>
     </oas-card>
     <oas-card title={tt("dashboard.ordersTitle")}>
-      <oas-chart
+      <oas-chart portal="off"
         bind:this={donutChartEl}
         id="chart-orders"
         class="chart"
@@ -343,7 +343,7 @@
         {tt("dashboard.viewAll")}
         <oas-icon name="chevron-right" size="12"></oas-icon>
       </button>
-      <oas-table bind:this={ordersTableEl} data-testid="orders-table" row-key="id"></oas-table>
+      <oas-table portal="off" bind:this={ordersTableEl} data-testid="orders-table" row-key="id"></oas-table>
     </oas-card>
     <oas-card title={tt("dashboard.topProducts")}>
       <a class="link-btn" href={routeHref("/products")} slot="extra">

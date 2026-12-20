@@ -108,7 +108,7 @@
           <oas-input name="creditCode" {...ph('adv.creditCodePh')}></oas-input>
         </oas-form-item>
         <oas-form-item label={tt('adv.founded')}>
-          <oas-date-picker {...foundedAttrs}></oas-date-picker>
+          <oas-date-picker portal="off" {...foundedAttrs}></oas-date-picker>
         </oas-form-item>
         <oas-form-item label={tt('adv.staff')}>
           <oas-slider
@@ -121,10 +121,10 @@
     <oas-card class="adv-card" title={tt('adv.contact')}>
       <div class="adv-grid">
         <oas-form-item label={tt('adv.phone')}>
-          <oas-auto-complete {...phoneAttrs}></oas-auto-complete>
+          <oas-auto-complete portal="off" {...phoneAttrs}></oas-auto-complete>
         </oas-form-item>
         <oas-form-item label={tt('adv.address')}>
-          <oas-cascader {...cascaderAttrs}></oas-cascader>
+          <oas-cascader portal="off" {...cascaderAttrs}></oas-cascader>
         </oas-form-item>
         <oas-form-item label={tt('adv.pinLabel')}>
           <oas-pin-input data-testid="adv-pin" {...pinAttrs}></oas-pin-input>
@@ -137,7 +137,7 @@
     <oas-card class="adv-card" title={tt('adv.biztitle')}>
       <div class="adv-grid">
         <oas-form-item label={tt('adv.category')} required>
-          <oas-combobox {...comboboxAttrs}></oas-combobox>
+          <oas-combobox portal="off" {...comboboxAttrs}></oas-combobox>
         </oas-form-item>
         <oas-form-item label={tt('adv.rating')}>
           <oas-rate data-testid="adv-rating" {...{ name: 'rating', value: '3' }}></oas-rate>
@@ -146,7 +146,7 @@
           <oas-dynamic-tags data-testid="adv-tags" {...tagsAttrs}></oas-dynamic-tags>
         </oas-form-item>
         <oas-form-item label={tt('adv.region')}>
-          <oas-tree-select {...treeRegionAttrs}></oas-tree-select>
+          <oas-tree-select portal="off" {...treeRegionAttrs}></oas-tree-select>
         </oas-form-item>
       </div>
     </oas-card>

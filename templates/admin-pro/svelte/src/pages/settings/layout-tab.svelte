@@ -164,7 +164,7 @@
       <div class="setting-label">{tt('settings.general.routerModeLabel')}</div>
       <div class="setting-hint">{tt('settings.general.routerModeHint')}</div>
     </div>
-    <oas-select
+    <oas-select portal="off"
       data-testid="router-mode"
       value={mode}
       options={routerModeOptions}

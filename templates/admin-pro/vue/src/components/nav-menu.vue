@@ -79,7 +79,7 @@ onUnmounted(() => cancelAnimationFrame(rafId))
 </script>
 
 <template>
-  <oas-menubar
+  <oas-menubar portal="off"
     v-if="menuStyle === 'menubar'"
     :id="id"
     ref="navEl"
@@ -89,7 +89,7 @@ onUnmounted(() => cancelAnimationFrame(rafId))
     :value="activePath"
     @oas-select="onSelect"
   />
-  <oas-navigation-menu
+  <oas-navigation-menu portal="off"
     v-else-if="menuStyle === 'navigation'"
     :id="id"
     ref="navEl"
@@ -98,7 +98,7 @@ onUnmounted(() => cancelAnimationFrame(rafId))
     @oas-select="onSelect"
   />
   <oas-sider v-else :id="popover ? undefined : 'nav-sider'">
-    <oas-sidebar
+    <oas-sidebar portal="off"
       :id="id"
       ref="navEl"
       :accordion="accordion ? '' : null"

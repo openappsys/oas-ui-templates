@@ -226,7 +226,7 @@ export default function OrdersPage() {
             prefix-icon="search"
           />
         </div>
-        <oas-tabs ref={tabsRef} data-testid="orders-tabs" active={status}>
+        <oas-tabs portal="off" ref={tabsRef} data-testid="orders-tabs" active={status}>
           {tabs.map((item) => (
             <oas-tab-panel
               key={item.value}

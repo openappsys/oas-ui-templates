@@ -286,6 +286,7 @@ export function SettingsTab({
               }}
             />
             <oas-popconfirm
+              portal="off"
               ref={resetPopRef}
               title={t('adminResetDemoConfirm')}
               data-testid="admin-reset-demo-pop"
@@ -299,6 +300,7 @@ export function SettingsTab({
         {/* 危险区：独立一行 + 分隔线 + 官方 outlined 降级（红边红字，与常规操作隔开） */}
         <div className="admin-danger-row">
           <oas-popconfirm
+            portal="off"
             ref={wipePopRef}
             title={t('adminWipeAllConfirm')}
             data-testid="admin-wipe-all-pop"

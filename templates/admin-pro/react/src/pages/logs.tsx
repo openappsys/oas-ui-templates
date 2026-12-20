@@ -227,6 +227,7 @@ export default function LogsPage() {
       <oas-card className="logs-card" title={t('logs.cardTitle')}>
         <div className="logs-toolbar" slot="extra">
           <oas-select
+            portal="off"
             ref={levelRef}
             data-testid="logs-level"
             placeholder={t('logs.toolbar.level')}
@@ -242,6 +243,7 @@ export default function LogsPage() {
             prefix-icon="search"
           />
           <oas-date-picker
+            portal="off"
             ref={dateRef}
             data-testid="logs-date"
             type="daterange"
@@ -289,6 +291,7 @@ export default function LogsPage() {
         </div>
       </oas-card>
       <oas-modal
+        portal="off"
         ref={modalRef}
         data-testid="logs-detail"
         id="logs-detail"

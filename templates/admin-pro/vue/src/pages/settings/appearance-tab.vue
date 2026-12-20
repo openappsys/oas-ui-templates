@@ -155,7 +155,7 @@ function onReset(): void {
         <div class="setting-label">{{ t('settings.appearance.primaryLabel') }}</div>
         <div class="setting-hint">{{ t('settings.appearance.primaryHint') }}</div>
       </div>
-      <oas-color-picker
+      <oas-color-picker portal="off"
         id="appearance-color"
         data-testid="appearance-color"
         :value="color"

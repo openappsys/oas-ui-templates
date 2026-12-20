@@ -155,7 +155,7 @@ const catOptionsJson = computed(() => JSON.stringify(catOptions.value))
           </div>
           <div class="form-field">
             <label class="form-label" for="pf-category">{{ t('products.category') }}</label>
-            <oas-select
+            <oas-select portal="off"
               ref="catRef"
               id="pf-category"
               data-testid="pf-category"
@@ -190,7 +190,7 @@ const catOptionsJson = computed(() => JSON.stringify(catOptions.value))
           </div>
           <div class="form-field">
             <label class="form-label" for="pf-date">{{ t('products.form.listedDate') }}</label>
-            <oas-date-picker
+            <oas-date-picker portal="off"
               ref="dateRef"
               id="pf-date"
               data-testid="pf-date"
@@ -199,7 +199,7 @@ const catOptionsJson = computed(() => JSON.stringify(catOptions.value))
           </div>
           <div class="form-field">
             <label class="form-label" for="pf-cover">{{ t('products.form.cover') }}</label>
-            <oas-upload id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture" />
+            <oas-upload portal="off" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture" />
           </div>
           <div class="form-actions">
             <oas-space justify="end">

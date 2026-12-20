@@ -86,7 +86,13 @@ export function OSelect({
     else el.removeAttribute('title')
   }, [title, ref])
   return (
-    <oas-select ref={ref} placeholder={placeholder} data-testid={testid} aria-label={ariaLabel} />
+    <oas-select
+      portal="off"
+      ref={ref}
+      placeholder={placeholder}
+      data-testid={testid}
+      aria-label={ariaLabel}
+    />
   )
 }
 
@@ -180,6 +186,7 @@ export function OMultiSelect({
   }, [])
   return (
     <oas-select
+      portal="off"
       ref={ref}
       multiple=""
       searchable=""
@@ -290,7 +297,7 @@ export function ODatePicker({
       el.removeEventListener('oas-change', h)
     }
   }, [])
-  return <oas-date-picker ref={ref} type="date" clearable="" data-testid={testid} />
+  return <oas-date-picker portal="off" ref={ref} type="date" clearable="" data-testid={testid} />
 }
 
 /** oas-time-picker 包装（单值 'HH:mm'）：value 走 property 受控写（dist 契约：set value 强制
@@ -338,7 +345,7 @@ export function OTimePicker({
     el.addEventListener('oas-change', h)
     return () => el.removeEventListener('oas-change', h)
   }, [])
-  return <oas-time-picker ref={ref} format="HH:mm" data-testid={testid} />
+  return <oas-time-picker portal="off" ref={ref} format="HH:mm" data-testid={testid} />
 }
 
 /** oas-segmented 包装：options 与 value 都走 setAttribute（渲染签名只认 attribute，
@@ -432,7 +439,14 @@ export function OTabs({
     return () => el.removeEventListener('oas-change', h)
   }, [])
   return (
-    <oas-tabs ref={ref} size="small" hide-content="" aria-label={ariaLabel} data-testid={testid} />
+    <oas-tabs
+      portal="off"
+      ref={ref}
+      size="small"
+      hide-content=""
+      aria-label={ariaLabel}
+      data-testid={testid}
+    />
   )
 }
 

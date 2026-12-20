@@ -204,7 +204,7 @@
   </div>
   <oas-card bind:this={logsCardEl} class="logs-card">
     <div class="logs-toolbar" slot="extra">
-      <oas-select
+      <oas-select portal="off"
         data-testid="logs-level"
         placeholder={tt('logs.toolbar.level')}
         clearable
@@ -220,7 +220,7 @@
         onoas-input={onKeywordInput}
         onoas-clear={onKeywordClear}
       ></oas-input>
-      <oas-date-picker
+      <oas-date-picker portal="off"
         data-testid="logs-date"
         type="daterange"
         placeholder={tt('logs.toolbar.dateRange')}
@@ -270,7 +270,7 @@
       </div>
     </div>
   </oas-card>
-  <oas-modal
+  <oas-modal portal="off"
     bind:this={detailModalEl}
     data-testid="logs-detail"
     id="logs-detail"

@@ -219,6 +219,7 @@ export function AppearanceTab() {
             <div className="setting-hint">{t('settings.appearance.primaryHint')}</div>
           </div>
           <oas-color-picker
+            portal="off"
             ref={colorRef}
             value={color}
             data-testid="appearance-color"

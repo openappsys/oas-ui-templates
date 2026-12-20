@@ -99,6 +99,7 @@ function subActionCell(node: DeptTree): HTMLElement {
   edit.setAttribute('type', 'text')
   edit.textContent = tt('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(node.id))
   pop.setAttribute('title', tt('dept.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -260,7 +261,7 @@ function onFormSaved(): void {
             <div class="dept-detail-actions">
               <oas-button type="primary" @click="onEditSelected">{{ t('common.edit') }}</oas-button>
               <oas-button @click="onAddChild">{{ t('dept.addChild') }}</oas-button>
-              <oas-popconfirm :title="t('dept.confirmDelete')" @oas-ok="onDeleteSelected">
+              <oas-popconfirm portal="off" :title="t('dept.confirmDelete')" @oas-ok="onDeleteSelected">
                 <oas-button type="danger">{{ t('common.delete') }}</oas-button>
               </oas-popconfirm>
             </div>
@@ -270,7 +271,7 @@ function onFormSaved(): void {
                 <div v-if="subRows.length === 0" class="sub-dept-empty">
                   {{ t('dept.empty.noChildren') }}
                 </div>
-                <oas-table
+                <oas-table portal="off"
                   v-else
                   data-testid="dept-sub-table"
                   row-key="id"

@@ -78,7 +78,7 @@ export function DictTypeModal({ open, editing, onClose, onSubmit }: DictTypeModa
   )
 
   return (
-    <oas-modal ref={modalRef} data-testid="dict-type-modal" no-footer visible={open}>
+    <oas-modal portal="off" ref={modalRef} data-testid="dict-type-modal" no-footer visible={open}>
       <div className="modal-body">
         <h2 id="dict-type-title">
           {editing == null ? t('dict.newType') : t('dict.editType', { name: editing.name ?? '' })}

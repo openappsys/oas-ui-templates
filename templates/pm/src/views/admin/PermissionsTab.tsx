@@ -145,6 +145,7 @@ function BuiltinMatrix() {
   return (
     <div>
       <oas-table
+        portal="off"
         ref={ref}
         className="admin-perm-table"
         row-key="id"
@@ -1168,6 +1169,7 @@ export function PermissionsTab({
       )}
 
       <oas-modal
+        portal="off"
         ref={assignModalRef}
         no-footer
         className="perm-assign-modal"

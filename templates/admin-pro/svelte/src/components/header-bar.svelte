@@ -167,7 +167,7 @@
     aria-label={tt('header.theme')}
     onclick={toggleTheme}
   ></button>
-  <oas-dropdown
+  <oas-dropdown portal="off"
     id="lang-menu"
     placement="bottom"
     arrow-point-at-center
@@ -210,7 +210,7 @@
       </oas-icon>
     </button>
   </oas-badge>
-  <oas-dropdown
+  <oas-dropdown portal="off"
     id="user-menu"
     placement="bottom"
     arrow-point-at-center
