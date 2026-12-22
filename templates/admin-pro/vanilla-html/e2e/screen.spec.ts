@@ -32,6 +32,13 @@ test('数据大屏：暗色、KPI、图表、地图（canvas + 15 标签，非 f
   // 3 图表（bar / stacked / donut）
   await expect(page.locator('oas-chart')).toHaveCount(3)
 
+  // 常驻数据标签（options.label）：bar 柱顶 6、stacked 段内 12（3 系列×4 组，段高
+  // 守卫 20px 对当前量级恒成立）、donut 扇区外置 3（扇区角守卫对占比数据恒成立）。
+  // tick 轮播只改数值不改数量
+  await expect(page.locator('[data-chart="bar"] .data-label')).toHaveCount(6)
+  await expect(page.locator('[data-chart="stacked"] .data-label.on-shape')).toHaveCount(12)
+  await expect(page.locator('[data-chart="donut"] .data-label')).toHaveCount(3)
+
   // 地图容器 + 退出按钮
   await expect(page.getByTestId('screen-map')).toBeVisible()
   await expect(page.getByTestId('screen-exit')).toBeVisible()

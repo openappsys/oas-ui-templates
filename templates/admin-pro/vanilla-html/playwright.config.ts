@@ -14,7 +14,9 @@ export default defineConfig({
     locale: 'zh-CN',
   },
   webServer: {
-    command: 'pnpm exec vite --port 5195 --strictPort',
+    // --bypass-lock：vite 8.4 项目级 command-lock 会把「用户自己的 dev server（如 5185）」
+    // 误判为冲突——e2e webServer 用独立 5195 端口，与用户 dev 并行是常态，须绕过该锁
+    command: 'pnpm exec vite --port 5195 --strictPort --bypass-lock',
     url: 'http://localhost:5195',
     reuseExistingServer: !process.env.CI,
   },

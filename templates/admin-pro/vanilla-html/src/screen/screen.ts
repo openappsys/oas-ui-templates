@@ -2,6 +2,7 @@ import { currentLocale, onLocaleChange, t } from '../i18n'
 import { screenData, tickScreenData } from '../data/screen'
 import type { CountrySales, ScreenData } from '../data/screen'
 import type { CategorySlice, ChannelSeries } from '../data/board'
+import type { OASChart } from '@oas-ui/ui/data/chart'
 import '../styles/pages/screen.css'
 import { initMap } from './map'
 import { createLiquidRing } from './liquid-ring'
@@ -312,13 +313,13 @@ export function renderScreen(el: HTMLElement): () => void {
               <section class="panel chart-card">
                 <div class="panel-title">${t('screen.chart.monthRevenue')}</div>
                 <div class="panel-body">
-                  <oas-chart data-chart="bar" type="bar" options='${JSON.stringify({ colors: [NEON[0]] })}' data='${bData}' aria-label="${t('screen.chart.monthRevenue')}"></oas-chart>
+                  <oas-chart data-chart="bar" type="bar" options='${JSON.stringify({ colors: [NEON[0]], label: true })}' data='${bData}' aria-label="${t('screen.chart.monthRevenue')}"></oas-chart>
                 </div>
               </section>
               <section class="panel chart-card">
                 <div class="panel-title">${t('screen.chart.channelTrend')}</div>
                 <div class="panel-body">
-                  <oas-chart data-chart="stacked" type="stacked-bar" options='${JSON.stringify({ colors: [NEON[0], NEON[1], NEON[2]], showLegend: true })}' data='${sData}' aria-label="${t('screen.chart.channelTrend')}"></oas-chart>
+                  <oas-chart data-chart="stacked" type="stacked-bar" options='${JSON.stringify({ colors: [NEON[0], NEON[1], NEON[2]], showLegend: true, label: { show: true, position: 'inside' } })}' data='${sData}' aria-label="${t('screen.chart.channelTrend')}"></oas-chart>
                 </div>
               </section>
             </div>
@@ -332,7 +333,7 @@ export function renderScreen(el: HTMLElement): () => void {
               <section class="panel chart-card">
                 <div class="panel-title">${t('screen.chart.categoryShare')}</div>
                 <div class="panel-body">
-                  <oas-chart data-chart="donut" type="donut" options='${JSON.stringify({ colors: [NEON[0], NEON[1], NEON[2]] })}' data='${dData}' aria-label="${t('screen.chart.categoryShare')}"></oas-chart>
+                  <oas-chart data-chart="donut" type="donut" options='${JSON.stringify({ colors: [NEON[0], NEON[1], NEON[2]], label: true })}' data='${dData}' aria-label="${t('screen.chart.categoryShare')}"></oas-chart>
                 </div>
               </section>
               <section class="panel rank-card">
@@ -371,6 +372,14 @@ export function renderScreen(el: HTMLElement): () => void {
     liquidRing.el.dataset.testid = 'screen-kpi-conversion'
     liquidRing.el.querySelector('.liquid-ring-label')?.classList.add('kpi-label')
     ringHost.appendChild(liquidRing.el)
+  }
+
+  // donut 常驻标签定制：原生文案是「40 (40%)」且不含品类名；占比图 value 即百分比
+  // （CATEGORY_SHARE 合计 100），定制为「数码 40%」。labelFormatter 是 property 通道
+  // （函数无法走 attribute），大屏整树重建后须重设——故放 renderScreen 内
+  const donutChart = el.querySelector<OASChart>('[data-chart="donut"]')
+  if (donutChart) {
+    donutChart.labelFormatter = (ctx) => `${ctx.label} ${ctx.percent ?? ctx.value}%`
   }
 
   // 定时器 start/stop 成对管理：页面切后台（visibilitychange hidden）时暂停，
