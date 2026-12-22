@@ -29,5 +29,11 @@ test('数据看板：渲染统计卡、多种图表与进度条', async ({ page 
   await expect(page.getByTestId('board-progress-revenue')).toBeVisible()
   await expect(page.getByTestId('board-progress-users')).toBeVisible()
   await expect(page.locator('oas-chart')).toHaveCount(3)
+
+  // 常驻数据标签（options.label）：bar 柱顶 6、pie 扇区外置 3、stacked 段内 12
+  // （3 系列×4 组；段高 20px / 扇区角 15° 守卫对 board 数据量级恒成立）
+  await expect(page.locator('oas-chart[type="bar"] .data-label')).toHaveCount(6)
+  await expect(page.locator('oas-chart[type="pie"] .data-label')).toHaveCount(3)
+  await expect(page.locator('oas-chart[type="stacked-bar"] .data-label.on-shape')).toHaveCount(12)
   expect(errors).toEqual([])
 })

@@ -1,6 +1,7 @@
 import { onLocaleChange, t } from '../i18n'
 import { boardData } from '../data/board'
 import type { BoardStat, CategorySlice, ChannelSeries } from '../data/board'
+import type { OASChart } from '@oas-ui/ui/data/chart'
 import '../styles/pages/data-board.css'
 
 export function render(el: HTMLElement): () => void {
@@ -100,13 +101,13 @@ export function render(el: HTMLElement): () => void {
           <div class="board-grid" id="board-grid">${defs}</div>
           <div class="board-charts">
             <oas-card class="chart-card" title="${t('board.monthRevenue')}">
-              <oas-chart type="bar" data='${bData}' aria-label="${t('board.monthRevenue')}"></oas-chart>
+              <oas-chart type="bar" options='${JSON.stringify({ label: true })}' data='${bData}' aria-label="${t('board.monthRevenue')}"></oas-chart>
             </oas-card>
             <oas-card class="chart-card" title="${t('board.categoryShare')}">
-              <oas-chart type="pie" data='${pData}' aria-label="${t('board.categoryShare')}"></oas-chart>
+              <oas-chart type="pie" options='${JSON.stringify({ label: true })}' data='${pData}' aria-label="${t('board.categoryShare')}"></oas-chart>
             </oas-card>
             <oas-card class="chart-card chart-card--wide" title="${t('board.channelTrend')}">
-              <oas-chart type="stacked-bar" options='{"showLegend":true}' data='${sData}' aria-label="${t('board.channelTrend')}"></oas-chart>
+              <oas-chart type="stacked-bar" options='${JSON.stringify({ showLegend: true, label: { show: true, position: 'inside' } })}' data='${sData}' aria-label="${t('board.channelTrend')}"></oas-chart>
             </oas-card>
           </div>
           <oas-card class="board-progress" title="${t('board.targetTitle')}">
@@ -130,5 +131,12 @@ export function render(el: HTMLElement): () => void {
   }
 
   draw()
+  // pie 常驻标签定制：原生文案「40 (40%)」重复且不含品类名；占比数据 value 即百分比
+  // （CATEGORY_SHARE 合计 100），定制为「数码 40%」。labelFormatter 是 property 通道
+  // （函数无法走 attribute），draw() 整树重建后须重设——故放 render 内
+  const pieChart = el.querySelector<OASChart>('oas-chart[type="pie"]')
+  if (pieChart) {
+    pieChart.labelFormatter = (ctx) => `${ctx.label} ${ctx.percent ?? ctx.value}%`
+  }
   return onLocaleChange(refreshText)
 }
