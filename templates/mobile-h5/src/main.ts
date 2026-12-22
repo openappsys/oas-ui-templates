@@ -1,7 +1,7 @@
 import './analytics'
 // 注意：子路径分组以 dist 实际目录为准（card 在 data 组、empty 在 feedback 组）。
 // 部分子组件（如 bottom-navigation-item）由主模块连带 define，无需单独 import。
-// @ts-expect-error side-effect register (css-only package, no type entry)
+// theme 为纯 CSS 副作用入口：2.7.1 后上游已补 index.d.ts 类型声明，不再需要 ts-expect-error
 import '@oas-ui/theme'
 import '@oas-ui/theme/skins.css'
 import '@oas-ui/theme/glass.css'

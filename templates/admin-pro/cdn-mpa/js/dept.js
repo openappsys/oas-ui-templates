@@ -113,6 +113,7 @@ function renderDept() {
     edit.setAttribute('type', 'text')
     edit.textContent = t('common.edit')
     const pop = document.createElement('oas-popconfirm')
+    pop.setAttribute('portal', 'off')
     pop.setAttribute('data-del', String(node.id))
     pop.setAttribute('title', t('dept.confirmDelete'))
     const del = document.createElement('oas-button')
@@ -169,14 +170,14 @@ function renderDept() {
       <div class="dept-detail-actions">
         <oas-button data-md-action="edit" type="primary">${t('common.edit')}</oas-button>
         <oas-button data-md-action="child">${t('dept.addChild')}</oas-button>
-        <oas-popconfirm title="${t('dept.confirmDelete')}" id="md-del-pop">
+        <oas-popconfirm portal="off" title="${t('dept.confirmDelete')}" id="md-del-pop">
           <oas-button data-md-action="delete" type="danger">${t('common.delete')}</oas-button>
         </oas-popconfirm>
       </div>
       <div class="dept-detail-sub">
         <div class="dept-detail-sub-title">${t('dept.subTitle')}</div>
         <div id="dept-sub">
-          <oas-table data-testid="dept-sub-table" row-key="id"></oas-table>
+          <oas-table portal="off" data-testid="dept-sub-table" row-key="id"></oas-table>
         </div>
       </div>`
     detailEl

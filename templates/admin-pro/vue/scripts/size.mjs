@@ -3,8 +3,10 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
 // 全量 import '@oas-ui/ui' 的教学型模版，预算按实际产物 + 余量设定（2026-09 收口时校准）
+// entry 2.7.1→2.7.2 后浮层 portal 化设施随主链进入（上游默认 portal="on"），实测 539.0KB，
+// 归因后按 ~8% 余量上调（512000 → 600000）
 const BUDGETS = {
-  entry: 512000,
+  entry: 600000,
   dashboard: 20480,
   total: 770100,
 }

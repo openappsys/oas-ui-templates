@@ -47,7 +47,7 @@ test('MD1 侧栏模块组：筛选/未分组/取消', async ({ page }) => {
 test('MD2 管理页签：建模块→重名拒绝→删除解绑', async ({ page }) => {
   test.setTimeout(150_000)
   // 唯一模块名：e2e 共享 IndexedDB（workers=1 串行），跨轮跑同库，固定名会撞重名拒绝
-  const MOD = '支付' + Date.now().toString().slice(-6)
+  const MOD = `支付${Date.now().toString().slice(-6)}`
   await openApp(page)
   await setView(page, 'admin')
   await page.waitForTimeout(500)

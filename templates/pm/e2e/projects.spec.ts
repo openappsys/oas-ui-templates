@@ -75,9 +75,7 @@ test('P1 全部项目：列表行跨项目（≥2 个项目）+ 计数为各项�
   // 计数 = 各项目之和（跨项目并集，不是单项目）。
   // 轮询收敛：总量计数按 projectId 重新订阅，切视图后先经 '…'/过渡值再到稳定值；
   // poll 等其收敛（实测稳定态：项目总量之和 = 全部项目总量）
-  await expect
-    .poll(() => issueTotal(page), { timeout: 15_000 })
-    .toBe(totalP1 + totalP2)
+  await expect.poll(() => issueTotal(page), { timeout: 15_000 }).toBe(totalP1 + totalP2)
 })
 
 test('P2 全部项目 + 我的 Issues：只显示当前用户且跨项目', async ({ page }) => {

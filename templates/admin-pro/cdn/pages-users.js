@@ -46,7 +46,7 @@ export function renderUsers(el) {
           <oas-button id="users-refresh" icon="refresh" title="${t('common.refresh')}"></oas-button>
         </div>
         <div class="table-wrap" id="table-wrap">
-          <oas-table data-testid="users-table" row-key="id" data="[]" pagination page-size="${pageSize()}"></oas-table>
+          <oas-table portal="off" data-testid="users-table" row-key="id" data="[]" pagination page-size="${pageSize()}"></oas-table>
           <div class="empty-overlay" id="empty-overlay" hidden>
             <oas-empty description="${t('users.empty')}"></oas-empty>
             <oas-button id="clear-filters" type="primary">${t('common.clearFilter')}</oas-button>
@@ -54,18 +54,20 @@ export function renderUsers(el) {
         </div>
       </oas-card>
 
-      <oas-modal data-testid="user-form-modal" no-footer>
+      <oas-modal portal="off" data-testid="user-form-modal" no-footer>
         <div class="modal-body">
           <h2 id="form-title">${t('users.new')}</h2>
           <oas-form id="user-form" rules='${RULES()}'>
             <div class="form-grid">
               <oas-input data-testid="field-name" name="name" placeholder="${t('users.name')}"></oas-input>
               <oas-input data-testid="field-email" name="email" placeholder="${t('users.email')}"></oas-input>
-              <oas-select data-testid="field-role" name="roleId" options="[]"></oas-select>
-              <oas-select data-testid="field-status" name="status" options='${JSON.stringify([
-                { label: statusLabel('active'), value: 'active' },
-                { label: statusLabel('disabled'), value: 'disabled' },
-              ])}'></oas-select>
+              <oas-select portal="off" data-testid="field-role" name="roleId" options="[]"></oas-select>
+              <oas-select portal="off" data-testid="field-status" name="status" options='${JSON.stringify(
+                [
+                  { label: statusLabel('active'), value: 'active' },
+                  { label: statusLabel('disabled'), value: 'disabled' },
+                ],
+              )}'></oas-select>
             </div>
             <div class="form-actions">
               <oas-space justify="end">
@@ -77,7 +79,7 @@ export function renderUsers(el) {
         </div>
       </oas-modal>
 
-      <oas-modal data-testid="user-detail-modal" no-footer>${detailModalHtml()}</oas-modal>
+      <oas-modal portal="off" data-testid="user-detail-modal" no-footer>${detailModalHtml()}</oas-modal>
     </div>`
 
   const table = el.querySelector('[data-testid="users-table"]')

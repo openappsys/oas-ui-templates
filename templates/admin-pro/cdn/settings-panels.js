@@ -128,7 +128,7 @@ export function appearanceHtml() {
           <div class="setting-label">${t('settings.appearance.primaryLabel')}</div>
           <div class="setting-hint">${t('settings.appearance.primaryHint')}</div>
         </div>
-        <oas-color-picker data-testid="appearance-color" id="appearance-color" value="${readColor()}"></oas-color-picker>
+        <oas-color-picker portal="off" data-testid="appearance-color" id="appearance-color" value="${readColor()}"></oas-color-picker>
       </div>
       <div class="setting-row">
         <div>
@@ -261,7 +261,7 @@ export function dataHtml() {
           <div class="setting-label">${t('settings.general.pageSizeLabel')}</div>
           <div class="setting-hint">${t('settings.general.pageSizeHint')}</div>
         </div>
-        <oas-select data-testid="page-size" options='${JSON.stringify(PAGE_SIZE_OPTIONS())}' value="${readPageSize()}"></oas-select>
+        <oas-select portal="off" data-testid="page-size" options='${JSON.stringify(PAGE_SIZE_OPTIONS())}' value="${readPageSize()}"></oas-select>
       </div>
     </div>`
 }

@@ -158,7 +158,7 @@ function activeInRow(page: Page) {
   return page.evaluate(() => {
     const root = document.querySelector('[data-testid=issue-vlist]')?.shadowRoot
     const ae = (root?.activeElement as HTMLElement | null) ?? null
-    return !!(ae && ae.closest('.issue-row'))
+    return !!ae?.closest('.issue-row')
   })
 }
 

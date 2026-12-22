@@ -12,10 +12,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@oas-ui/i18n": "^2.7.1",
-    "@oas-ui/icons": "^2.7.1",
-    "@oas-ui/theme": "^2.7.1",
-    "@oas-ui/ui": "^2.7.1",
+    "@oas-ui/i18n": "^2.7.2",
+    "@oas-ui/icons": "^2.7.2",
+    "@oas-ui/theme": "^2.7.2",
+    "@oas-ui/ui": "^2.7.2",
     "dexie": "^4.4.7",
     "nanoid": "^6.0.2",
     "react": "^19.3.1",

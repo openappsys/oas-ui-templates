@@ -12,7 +12,7 @@ import { expect, test, type Page } from '@playwright/test'
 async function setOSelect(page: Page, testid: string, v: string) {
   await page.evaluate(
     ([tid, val]) => {
-      const el = document.querySelector('[data-testid="' + tid + '"]')
+      const el = document.querySelector(`[data-testid="${tid}"]`)
       ;(el as unknown as { value: string }).value = val as string
       el?.dispatchEvent(new CustomEvent('oas-change', { bubbles: true, detail: { value: val } }))
     },

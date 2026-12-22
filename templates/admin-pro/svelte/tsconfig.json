@@ -10,5 +10,6 @@
     "isolatedModules": true,
     "types": ["vite/client"]
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "include": ["src", "e2e", "vite.config.ts", "playwright.config.ts"]
 }

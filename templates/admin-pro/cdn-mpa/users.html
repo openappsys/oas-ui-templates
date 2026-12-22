@@ -26,7 +26,7 @@
         <button id="logout" class="icon-btn" type="button" data-i18n="header.logout">退出</button>
       </header>
       <oas-sider slot="sider">
-        <oas-sidebar id="nav" accordion active="./users.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
+        <oas-sidebar portal="off" id="nav" accordion active="./users.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
       </oas-sider>
       <div slot="content" id="view">
         <div class="page">
@@ -43,7 +43,7 @@
               <oas-button id="users-refresh" icon="refresh" data-i18n-attr='{"title":"common.refresh"}' title="刷新"></oas-button>
             </div>
             <div class="table-wrap" id="table-wrap">
-              <oas-table data-testid="users-table" row-key="id" data="[]" pagination></oas-table>
+              <oas-table portal="off" data-testid="users-table" row-key="id" data="[]" pagination></oas-table>
               <div class="empty-overlay" id="empty-overlay" hidden>
                 <oas-empty data-i18n-attr='{"description":"users.empty"}' description="未找到匹配用户"></oas-empty>
                 <oas-button id="clear-filters" type="primary" data-i18n="common.clearFilter">清除筛选</oas-button>
@@ -51,15 +51,15 @@
             </div>
           </oas-card>
 
-          <oas-modal data-testid="user-form-modal" no-footer>
+          <oas-modal portal="off" data-testid="user-form-modal" no-footer>
             <div class="modal-body">
               <h2 id="form-title"></h2>
               <oas-form id="user-form">
                 <div class="form-grid">
                   <oas-input data-testid="field-name" name="name" data-i18n-attr='{"placeholder":"users.name"}' placeholder="姓名"></oas-input>
                   <oas-input data-testid="field-email" name="email" data-i18n-attr='{"placeholder":"users.email"}' placeholder="邮箱"></oas-input>
-                  <oas-select data-testid="field-role" name="roleId" options="[]"></oas-select>
-                  <oas-select data-testid="field-status" name="status" options="[]"></oas-select>
+                  <oas-select portal="off" data-testid="field-role" name="roleId" options="[]"></oas-select>
+                  <oas-select portal="off" data-testid="field-status" name="status" options="[]"></oas-select>
                 </div>
                 <div class="form-actions">
                   <oas-space justify="end">
@@ -71,7 +71,7 @@
             </div>
           </oas-modal>
 
-          <oas-modal data-testid="user-detail-modal" no-footer>
+          <oas-modal portal="off" data-testid="user-detail-modal" no-footer>
             <div class="modal-body">
               <div class="detail-header">
                 <oas-avatar id="detail-avatar" size="48"><span slot="fallback" id="detail-avatar-text"></span></oas-avatar>
@@ -86,7 +86,7 @@
               <div id="detail-perms-list" class="detail-perms-list"></div>
               <oas-space justify="end">
                 <oas-button data-testid="detail-edit" type="primary" data-i18n="common.edit">编辑</oas-button>
-                <oas-popconfirm id="delete-popconfirm" data-i18n-attr='{"title":"users.confirmDelete"}' title="删除该用户？">
+                <oas-popconfirm portal="off" id="delete-popconfirm" data-i18n-attr='{"title":"users.confirmDelete"}' title="删除该用户？">
                   <oas-button data-testid="detail-delete" type="danger" data-i18n="common.delete">删除</oas-button>
                 </oas-popconfirm>
               </oas-space>

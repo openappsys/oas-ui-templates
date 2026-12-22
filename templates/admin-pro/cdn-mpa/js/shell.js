@@ -195,10 +195,12 @@ function applyNavMenu({ menuCfg, active, buildItems }) {
   let nav
   if (menuCfg.style === 'menubar') {
     nav = document.createElement('oas-menubar')
+    nav.setAttribute('portal', 'off')
     nav.setAttribute('items', buildItems('menubar'))
     nav.setAttribute('value', active)
   } else {
     nav = document.createElement('oas-navigation-menu')
+    nav.setAttribute('portal', 'off')
     nav.setAttribute('items', buildItems('navigation', active))
   }
   // 对齐 cdn：所有形态 #nav 恒存在（原 HTML 的 oas-sidebar#nav 被 replaceWith 移除后由本元素接管）
@@ -384,6 +386,7 @@ export function initShell({ active }) {
 function injectBodyExtras() {
   if (document.querySelector('#notif-drawer')) return
   const drawer = document.createElement('oas-drawer')
+  drawer.setAttribute('portal', 'off')
   drawer.id = 'notif-drawer'
   drawer.setAttribute('title', t('header.notification'))
   drawer.setAttribute('placement', 'right')
@@ -397,6 +400,7 @@ function injectBodyExtras() {
       </div>
     </div>`
   const command = document.createElement('oas-command')
+  command.setAttribute('portal', 'off')
   command.id = 'command'
   command.setAttribute('hotkey', 'false')
   document.body.append(drawer, command)
@@ -649,14 +653,15 @@ function ensureBars(view) {
     tabsBar = document.createElement('div')
     tabsBar.className = 'tabs-bar'
     tabsBar.innerHTML =
-      '<oas-tabs id="page-tabs" data-testid="page-tabs" type="card" hide-content context-menu></oas-tabs>'
+      '<oas-tabs portal="off" id="page-tabs" data-testid="page-tabs" type="card" hide-content context-menu></oas-tabs>'
     view.prepend(tabsBar)
   }
   let bar = view.querySelector('.crumbs-bar')
   if (!bar) {
     bar = document.createElement('div')
     bar.className = 'crumbs-bar'
-    bar.innerHTML = '<oas-breadcrumb id="crumbs" data-testid="crumbs"></oas-breadcrumb>'
+    bar.innerHTML =
+      '<oas-breadcrumb portal="off" id="crumbs" data-testid="crumbs"></oas-breadcrumb>'
     tabsBar.after(bar)
   }
   return { tabsBar, bar }

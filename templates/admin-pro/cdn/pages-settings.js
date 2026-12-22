@@ -43,6 +43,7 @@ function draw(el) {
   const readTabLayout = () =>
     localStorage.getItem(tabsLayoutKey) === 'vertical' ? 'vertical' : 'horizontal'
   const tabs = document.createElement('oas-tabs')
+  tabs.setAttribute('portal', 'off')
   tabs.setAttribute('data-testid', 'settings-tabs')
   tabs.setAttribute('id', 'settings-tabs')
   function setTabsLayout(layout) {

@@ -49,7 +49,7 @@ export function renderMenus(el) {
         </oas-card>
       </div>
 
-      <oas-drawer data-testid="menu-form-drawer" id="menu-form-drawer" title="${t('menus.new')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" data-testid="menu-form-drawer" id="menu-form-drawer" title="${t('menus.new')}" placement="right" size="medium" no-footer>
         <oas-form id="menu-form" rules='${RULES()}'>
           <div class="menu-form-body">
             <div class="form-field">
@@ -66,7 +66,7 @@ export function renderMenus(el) {
             </div>
             <div class="form-field">
               <label class="form-label" for="mf-parent">${t('menus.form.parent')}</label>
-              <oas-tree-select data-testid="mf-parent" id="mf-parent" placeholder="${t('menus.placeholder.top')}" options="[]" value="0"></oas-tree-select>
+              <oas-tree-select portal="off" data-testid="mf-parent" id="mf-parent" placeholder="${t('menus.placeholder.top')}" options="[]" value="0"></oas-tree-select>
             </div>
             <div class="form-field">
               <label class="form-label" for="mf-perms">${t('menus.form.perms')} <span class="form-hint-inline" id="mf-perms-hint"></span></label>
@@ -145,7 +145,7 @@ export function renderMenus(el) {
       <div class="menu-detail-actions">
         <oas-button data-md-action="edit" type="primary">${t('common.edit')}</oas-button>
         <oas-button data-md-action="child">${t('menus.addChild')}</oas-button>
-        <oas-popconfirm title="${t('menus.confirmDelete')}" id="md-del-pop">
+        <oas-popconfirm portal="off" title="${t('menus.confirmDelete')}" id="md-del-pop">
           <oas-button data-md-action="delete" type="danger">${t('common.delete')}</oas-button>
         </oas-popconfirm>
       </div>`

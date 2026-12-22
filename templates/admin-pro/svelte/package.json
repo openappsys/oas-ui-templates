@@ -14,20 +14,21 @@
     "size": "node scripts/size.mjs"
   },
   "dependencies": {
-    "@oas-ui/i18n": "^2.7.1",
-    "@oas-ui/icons": "^2.7.1",
-    "@oas-ui/theme": "^2.7.1",
-    "@oas-ui/ui": "^2.7.1",
-    "svelte": "^5.57.2"
+    "@oas-ui/i18n": "^2.7.2",
+    "@oas-ui/icons": "^2.7.2",
+    "@oas-ui/theme": "^2.7.2",
+    "@oas-ui/ui": "^2.7.2",
+    "svelte": "^5.61.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@typescript/native": "npm:typescript@7.1.0-beta",
-    "happy-dom": "^21.0.1",
-    "svelte-check": "^4.7.6",
-    "typescript": "^6.0.0",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.4"
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/ts-content-mapper": "^0.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "happy-dom": "^21.0.4",
+    "svelte-check": "^4.8.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

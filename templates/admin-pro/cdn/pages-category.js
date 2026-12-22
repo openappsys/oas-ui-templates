@@ -35,6 +35,7 @@ function cellAction(row) {
   edit.setAttribute('icon', 'edit')
   edit.setAttribute('aria-label', t('common.edit'))
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-testid', 'category-del-pop')
   pop.setAttribute('data-del-id', String(row.id))
   pop.setAttribute('title', t('category.confirmDelete'))
@@ -79,14 +80,14 @@ export function renderCategory(el) {
           <oas-button data-testid="category-export" icon="download">${t('logs.export')}</oas-button>
         </div>
         <div id="category-items-wrap">
-          <oas-table data-testid="category-table" row-key="id"></oas-table>
+          <oas-table portal="off" data-testid="category-table" row-key="id"></oas-table>
           <div class="table-empty" data-testid="category-empty" hidden>
             <oas-empty description="${t('category.empty')}"></oas-empty>
           </div>
         </div>
       </div>
 
-      <oas-modal data-testid="category-modal" no-footer>
+      <oas-modal portal="off" data-testid="category-modal" no-footer>
         <div class="modal-body">
           <h2 id="category-modal-title">${t('category.new')}</h2>
           <oas-form id="category-form" rules='${RULES()}'>

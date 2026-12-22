@@ -1,5 +1,5 @@
 import './analytics'
-// @ts-expect-error side-effect register (css-only package, no type entry)
+// theme 为纯 CSS 副作用入口：2.7.1 后上游已补 index.d.ts 类型声明，不再需要 ts-expect-error
 import '@oas-ui/theme'
 import '@oas-ui/theme/skins.css'
 import '@oas-ui/theme/glass.css'

@@ -32,7 +32,7 @@ export function renderProductEdit(el) {
             </div>
             <div class="form-field">
               <label class="form-label" for="pf-category">${t('products.category')}</label>
-              <oas-select id="pf-category" data-testid="pf-category" name="category"></oas-select>
+              <oas-select portal="off" id="pf-category" data-testid="pf-category" name="category"></oas-select>
             </div>
             <div class="form-grid">
               <div class="form-field">
@@ -46,11 +46,11 @@ export function renderProductEdit(el) {
             </div>
             <div class="form-field">
               <label class="form-label" for="pf-date">${t('products.form.listedDate')}</label>
-              <oas-date-picker id="pf-date" data-testid="pf-date" placeholder="${t('products.form.datePlaceholder')}"></oas-date-picker>
+              <oas-date-picker portal="off" id="pf-date" data-testid="pf-date" placeholder="${t('products.form.datePlaceholder')}"></oas-date-picker>
             </div>
             <div class="form-field">
               <label class="form-label" for="pf-cover">${t('products.form.cover')}</label>
-              <oas-upload id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture"></oas-upload>
+              <oas-upload portal="off" id="pf-cover" crop-aspect="1:1" data-testid="pf-cover" accept="image/*" list-type="picture"></oas-upload>
             </div>
             <div class="form-actions">
               <oas-space justify="end">

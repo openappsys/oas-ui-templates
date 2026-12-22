@@ -18,6 +18,7 @@ function subActionCell(node) {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(node.id))
   pop.setAttribute('title', t('dept.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -101,7 +102,7 @@ export function renderDept(el) {
         </oas-card>
       </oas-splitter>
 
-      <oas-drawer data-testid="dept-form-drawer" id="dept-form-drawer" title="${t('dept.new')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" data-testid="dept-form-drawer" id="dept-form-drawer" title="${t('dept.new')}" placement="right" size="medium" no-footer>
         <oas-form id="dept-form" rules='${RULES()}'>
           <div class="dept-form-body">
             <div class="form-field">
@@ -110,7 +111,7 @@ export function renderDept(el) {
             </div>
             <div class="form-field">
               <label class="form-label" for="df-parent">${t('dept.form.parent')}</label>
-              <oas-tree-select data-testid="df-parent" id="df-parent" placeholder="${t('dept.placeholder.top')}" options="[]" value="0"></oas-tree-select>
+              <oas-tree-select portal="off" data-testid="df-parent" id="df-parent" placeholder="${t('dept.placeholder.top')}" options="[]" value="0"></oas-tree-select>
             </div>
             <div class="form-field">
               <label class="form-label" for="df-members">${t('dept.form.members')}</label>
@@ -191,14 +192,14 @@ export function renderDept(el) {
       <div class="dept-detail-actions">
         <oas-button data-md-action="edit" type="primary">${t('common.edit')}</oas-button>
         <oas-button data-md-action="child">${t('dept.addChild')}</oas-button>
-        <oas-popconfirm title="${t('dept.confirmDelete')}" id="md-del-pop">
+        <oas-popconfirm portal="off" title="${t('dept.confirmDelete')}" id="md-del-pop">
           <oas-button data-md-action="delete" type="danger">${t('common.delete')}</oas-button>
         </oas-popconfirm>
       </div>
       <div class="dept-detail-sub">
         <div class="dept-detail-sub-title">${t('dept.subTitle')}</div>
         <div id="dept-sub">
-          <oas-table data-testid="dept-sub-table" row-key="id"></oas-table>
+          <oas-table portal="off" data-testid="dept-sub-table" row-key="id"></oas-table>
         </div>
       </div>`
     detailEl

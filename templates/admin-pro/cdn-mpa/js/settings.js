@@ -203,7 +203,7 @@ function renderSettings() {
           <div class="setting-label">${t('settings.appearance.primaryLabel')}</div>
           <div class="setting-hint">${t('settings.appearance.primaryHint')}</div>
         </div>
-        <oas-color-picker data-testid="appearance-color" id="appearance-color" value="${readColor()}"></oas-color-picker>
+        <oas-color-picker portal="off" data-testid="appearance-color" id="appearance-color" value="${readColor()}"></oas-color-picker>
       </div>
       <div class="setting-row">
         <div>
@@ -328,7 +328,7 @@ function renderSettings() {
           <div class="setting-label">${t('settings.general.pageSizeLabel')}</div>
           <div class="setting-hint">${t('settings.general.pageSizeHint')}</div>
         </div>
-        <oas-select data-testid="page-size" options='${JSON.stringify(pageSizeOptions())}' value="${localStorage.getItem(PAGE_SIZE_KEY) ?? '5'}"></oas-select>
+        <oas-select portal="off" data-testid="page-size" options='${JSON.stringify(pageSizeOptions())}' value="${localStorage.getItem(PAGE_SIZE_KEY) ?? '5'}"></oas-select>
       </div>
     </div>`
 

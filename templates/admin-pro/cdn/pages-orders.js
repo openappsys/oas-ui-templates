@@ -102,9 +102,9 @@ export function renderOrders(el) {
         <div class="orders-toolbar" slot="extra">
           <oas-input data-testid="orders-search" placeholder="${t('orders.search')}" clearable prefix-icon="search"></oas-input>
         </div>
-        <oas-tabs data-testid="orders-tabs" id="orders-tabs"></oas-tabs>
+        <oas-tabs portal="off" data-testid="orders-tabs" id="orders-tabs"></oas-tabs>
         <div class="table-wrap" id="orders-table-wrap">
-          <oas-table data-testid="orders-list" row-key="id" empty-text="${t('orders.empty')}" pagination page-size="${pageSize()}"></oas-table>
+          <oas-table portal="off" data-testid="orders-list" row-key="id" empty-text="${t('orders.empty')}" pagination page-size="${pageSize()}"></oas-table>
           <div class="empty-overlay" id="orders-empty" hidden>
             <oas-empty description="${t('orders.empty')}"></oas-empty>
             <oas-button id="orders-clear" type="primary">${t('common.clearFilter')}</oas-button>
@@ -112,7 +112,7 @@ export function renderOrders(el) {
         </div>
       </oas-card>
 
-      <oas-drawer data-testid="order-drawer" title="${t('orders.detailTitle')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" data-testid="order-drawer" title="${t('orders.detailTitle')}" placement="right" size="medium" no-footer>
         <div class="order-detail">
           <div class="order-detail-head">
             <div>

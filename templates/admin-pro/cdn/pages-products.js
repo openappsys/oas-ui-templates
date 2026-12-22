@@ -69,9 +69,9 @@ export function renderProducts(el) {
     document.title = `${t('nav.products')} · ${t('app.title')}`
     const surfaceMarkup =
       state.formMode === 'dialog'
-        ? `<oas-modal data-testid="product-dialog" id="product-surface" no-footer><div class="modal-body"><h2 id="form-title">${t('products.newProduct')}</h2>${productFormBody('product-form')}</div></oas-modal>`
+        ? `<oas-modal portal="off" data-testid="product-dialog" id="product-surface" no-footer><div class="modal-body"><h2 id="form-title">${t('products.newProduct')}</h2>${productFormBody('product-form')}</div></oas-modal>`
         : state.formMode === 'drawer'
-          ? `<oas-drawer data-testid="product-drawer" id="product-surface" title="${t('products.newProduct')}" placement="right" size="medium" no-footer>${productFormBody('product-form')}</oas-drawer>`
+          ? `<oas-drawer portal="off" data-testid="product-drawer" id="product-surface" title="${t('products.newProduct')}" placement="right" size="medium" no-footer>${productFormBody('product-form')}</oas-drawer>`
           : ''
 
     el.innerHTML = `
@@ -85,7 +85,7 @@ export function renderProducts(el) {
       </div>
       <div class="products-toolbar">
         <oas-input data-testid="product-search" placeholder="${t('products.search')}" clearable prefix-icon="search"></oas-input>
-        <oas-select data-testid="product-category" placeholder="${t('products.category')}" options='${JSON.stringify(filterOptions([]))}' value=""></oas-select>
+        <oas-select portal="off" data-testid="product-category" placeholder="${t('products.category')}" options='${JSON.stringify(filterOptions([]))}' value=""></oas-select>
         <oas-segmented data-testid="product-view" class="products-view-toggle" options='${JSON.stringify(viewOptions())}' value="${state.view}"></oas-segmented>
         <oas-button data-testid="product-columns" class="products-columns-btn" icon="gear">${t('products.columns.title')}</oas-button>
       </div>
@@ -94,21 +94,21 @@ export function renderProducts(el) {
         <oas-space class="product-batch-actions" justify="end">
           <oas-button data-testid="product-batch-unlist" size="small">${t('products.batch.unlist')}</oas-button>
           <oas-button data-testid="product-batch-list" size="small">${t('products.batch.list')}</oas-button>
-          <oas-popconfirm data-testid="product-batch-del-pop" id="product-batch-del-pop" title="">
+          <oas-popconfirm portal="off" data-testid="product-batch-del-pop" id="product-batch-del-pop" title="">
             <oas-button data-testid="product-batch-delete" size="small" type="danger">${t('products.batch.delete')}</oas-button>
           </oas-popconfirm>
         </oas-space>
       </div>
       <oas-masonry class="product-grid" data-testid="product-grid" columns="4" gap="12px"${state.view === 'table' ? ' hidden' : ''}></oas-masonry>
       <div class="table-wrap products-table-wrap"${state.view === 'cards' ? ' hidden' : ''}>
-        <oas-table data-testid="product-table" row-key="id" checkable stripe></oas-table>
+        <oas-table portal="off" data-testid="product-table" row-key="id" checkable stripe></oas-table>
         <div class="product-list-empty" data-testid="product-empty" hidden>
           <oas-empty description="${t('products.empty')}"></oas-empty>
         </div>
       </div>
       <oas-pagination data-testid="product-pager" hidden total="0" page-size="${state.pageSize}" current="1" show-total></oas-pagination>
       ${surfaceMarkup}
-      <oas-modal data-testid="product-columns-modal" id="product-columns-modal" title="${t('products.columns.title')}" no-footer>
+      <oas-modal portal="off" data-testid="product-columns-modal" id="product-columns-modal" title="${t('products.columns.title')}" no-footer>
         <div class="product-columns-list" data-testid="product-columns-list"></div>
         <div class="form-actions">
           <oas-space justify="end">

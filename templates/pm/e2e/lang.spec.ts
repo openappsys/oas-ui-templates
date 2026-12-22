@@ -24,7 +24,7 @@ async function setView(page: Page, v: string) {
 async function fillOInput(page: Page, testid: string, text: string) {
   await page.evaluate(
     ([tid, val]) => {
-      const host = document.querySelector('[data-testid="' + tid + '"]')
+      const host = document.querySelector(`[data-testid="${tid}"]`)
       const inner =
         (host?.shadowRoot?.querySelector('input, textarea') as HTMLInputElement) ??
         (host as HTMLInputElement)

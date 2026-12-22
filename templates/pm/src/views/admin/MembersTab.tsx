@@ -187,6 +187,7 @@ export function MembersTab({
   }, [list, query])
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const safePage = Math.min(page, pageCount - 1)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: query 变化重置页码——dep 是触发器，body 刻意不读
   useEffect(() => {
     setPage(0)
   }, [query])

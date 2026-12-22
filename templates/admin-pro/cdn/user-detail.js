@@ -22,7 +22,7 @@ export function detailModalHtml() {
           <div id="detail-perms-list" class="detail-perms-list"></div>
           <oas-space justify="end">
             <oas-button data-testid="detail-edit" type="primary">${t('common.edit')}</oas-button>
-            <oas-popconfirm title="${t('users.confirmDelete')}" id="delete-popconfirm">
+            <oas-popconfirm portal="off" title="${t('users.confirmDelete')}" id="delete-popconfirm">
               <oas-button data-testid="detail-delete" type="danger">${t('common.delete')}</oas-button>
             </oas-popconfirm>
           </oas-space>

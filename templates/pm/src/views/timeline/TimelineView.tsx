@@ -110,7 +110,9 @@ export function TimelineView({
           id: `proj-${p.id}`,
           name: p.name,
           type: 'summary' as const,
+          // biome-ignore lint/complexity/useMathMinMax: start/end 是 ISO 日期字符串（toDate），字典序即时间序；Math.min/max 仅收 number
           start: starts.reduce((min, s) => (s < min ? s : min)),
+          // biome-ignore lint/complexity/useMathMinMax: 同上
           end: ends.reduce((max, e) => (e > max ? e : max)),
           expanded: true,
         }

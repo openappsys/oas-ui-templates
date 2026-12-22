@@ -63,13 +63,13 @@ export function renderDataBoard(el) {
           <div class="board-grid" id="board-grid">${defs}</div>
           <div class="board-charts">
             <oas-card class="chart-card" title="${t('board.monthRevenue')}">
-              <oas-chart type="bar" data='${bData}' aria-label="${t('board.monthRevenue')}"></oas-chart>
+              <oas-chart portal="off" type="bar" data='${bData}' aria-label="${t('board.monthRevenue')}"></oas-chart>
             </oas-card>
             <oas-card class="chart-card" title="${t('board.categoryShare')}">
-              <oas-chart type="pie" data='${pData}' aria-label="${t('board.categoryShare')}"></oas-chart>
+              <oas-chart portal="off" type="pie" data='${pData}' aria-label="${t('board.categoryShare')}"></oas-chart>
             </oas-card>
             <oas-card class="chart-card chart-card--wide" title="${t('board.channelTrend')}">
-              <oas-chart type="stacked-bar" options='{"showLegend":true}' data='${sData}' aria-label="${t('board.channelTrend')}"></oas-chart>
+              <oas-chart portal="off" type="stacked-bar" options='{"showLegend":true}' data='${sData}' aria-label="${t('board.channelTrend')}"></oas-chart>
             </oas-card>
           </div>
           <oas-card class="board-progress" title="${t('board.targetTitle')}">

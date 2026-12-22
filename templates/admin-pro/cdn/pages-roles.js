@@ -41,6 +41,7 @@ function actionCell(row) {
   edit.setAttribute('type', 'text')
   edit.textContent = t('common.edit')
   const pop = document.createElement('oas-popconfirm')
+  pop.setAttribute('portal', 'off')
   pop.setAttribute('data-del', String(row.id))
   pop.setAttribute('title', t('roles.confirmDelete'))
   const del = document.createElement('oas-button')
@@ -83,11 +84,11 @@ export function renderRoles(el) {
       </div>
       <oas-card class="list-card" title="${t('roles.list')}">
         <div class="table-wrap" id="roles-wrap">
-          <oas-table data-testid="roles-table" row-key="id" empty-text="${t('roles.empty')}"></oas-table>
+          <oas-table portal="off" data-testid="roles-table" row-key="id" empty-text="${t('roles.empty')}"></oas-table>
         </div>
       </oas-card>
 
-      <oas-drawer data-testid="role-form-drawer" id="role-form-drawer" title="${t('roles.new')}" placement="right" size="medium" no-footer>
+      <oas-drawer portal="off" data-testid="role-form-drawer" id="role-form-drawer" title="${t('roles.new')}" placement="right" size="medium" no-footer>
         <oas-form id="role-form" rules='${RULES()}'>
           <div class="role-form-body">
             <div class="form-field">

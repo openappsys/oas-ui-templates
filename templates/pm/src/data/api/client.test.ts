@@ -835,10 +835,10 @@ describe('契约：同一份 seed 下 Dexie 与 API 输出相同', () => {
     expect(apiRows).toHaveLength(4)
     expect(shape(apiRows)).toEqual(shape(dexieRows))
     expect(shape(dexieRows)).toEqual([
-      'member-1|assigned|' + issue.id + '|member-2||true',
-      'member-1|comment|' + issue.id + '|member-2|进度如何|true',
-      'member-1|mention|' + issue.id + '|member-2|@张伟 请确认|true',
-      'member-1|status|' + issue.id + '|member-2|done|true',
+      `member-1|assigned|${issue.id}|member-2||true`,
+      `member-1|comment|${issue.id}|member-2|进度如何|true`,
+      `member-1|mention|${issue.id}|member-2|@张伟 请确认|true`,
+      `member-1|status|${issue.id}|member-2|done|true`,
     ])
 
     expect(await first(api.notifications.unreadCount('member-1'))).toBe(4)

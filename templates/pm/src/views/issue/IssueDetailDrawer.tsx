@@ -1,5 +1,4 @@
 import { useState, useCallback, useRef, useEffect, useSyncExternalStore } from 'react'
-import type { CSSProperties } from 'react'
 import type { Comment, Issue, IssuePriority, IssueStatus, Member } from '@/types'
 import { ISSUE_PRIORITIES } from '@/types'
 import { subscribeAgentRuns, getAgentRunsSnapshot } from '@/lib/agent-runner'
@@ -252,10 +251,10 @@ function CommentsBlock({
     () => preferredMode ?? commentModeDefault ?? 'thread',
   )
   // 成员档案字段优先（跨设备跟随）；再回落 Admin 全局默认（settings 表），最后本地缓存
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 仅跟随档案/全局值，避免本地切换被旧值回写（biome 2.6.11 抑制锚定 hook 行）
   useEffect(() => {
     const effective = preferredMode ?? commentModeDefault
     if (effective && effective !== mode) setMode(effective)
-    // biome-ignore lint/correctness/useExhaustiveDependencies: 仅跟随档案/全局值，避免本地切换被旧值回写
   }, [preferredMode, commentModeDefault])
   const changeMode = (v: string) => {
     const next: CommentMode = v === 'flat' ? 'flat' : v === 'nested' ? 'nested' : 'thread'
@@ -599,9 +598,7 @@ export function IssueDetailDrawer({
   onClose,
   can,
   onDeleted,
-  preferredMode,
   commentModeDefault,
-  onModeChange,
 }: {
   issueId: string
   memberMap: Map<string, Member>
@@ -610,12 +607,8 @@ export function IssueDetailDrawer({
   can: (action: Action, ctx?: Ctx) => boolean
   /** 删除成功（软删除）：交给宿主弹「撤销」提示 */
   onDeleted?: (issue: Issue) => void
-  /** 成员档案里的嵌套显示模式（跨设备跟随）；缺省回落 Admin 全局默认 */
-  preferredMode?: CommentMode
-  /** Admin 设置的全局默认（settings 表） */
+  /** Admin 设置的全局默认（settings 表）；嵌套显示模式由组件按 issue 覆盖 → 成员档案 → 此默认解析 */
   commentModeDefault?: CommentMode
-  /** 切换模式时同步到成员档案 */
-  onModeChange?: (m: CommentMode) => void
 }) {
   const {
     issues: issuesRepo,

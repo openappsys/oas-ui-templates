@@ -73,6 +73,7 @@ function renderCategory() {
           edit.setAttribute('icon', 'edit')
           edit.setAttribute('aria-label', t('common.edit'))
           const pop = document.createElement('oas-popconfirm')
+          pop.setAttribute('portal', 'off')
           pop.setAttribute('data-testid', 'category-del-pop')
           pop.setAttribute('data-del-id', String(r.id))
           pop.setAttribute('title', t('category.confirmDelete'))

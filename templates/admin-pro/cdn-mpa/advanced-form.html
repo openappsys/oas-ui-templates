@@ -26,7 +26,7 @@
         <button id="logout" class="icon-btn" type="button" data-i18n="header.logout">退出</button>
       </header>
       <oas-sider slot="sider">
-        <oas-sidebar id="nav" accordion active="./advanced-form.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
+        <oas-sidebar portal="off" id="nav" accordion active="./advanced-form.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
       </oas-sider>
       <div slot="content" id="view">
         <div class="page">
@@ -47,7 +47,7 @@
                   <oas-input name="creditCode" data-i18n-attr='{"placeholder":"adv.creditCodePh"}' placeholder="18 位大写字母与数字"></oas-input>
                 </oas-form-item>
                 <oas-form-item label="成立日期" data-i18n-attr='{"label":"adv.founded"}'>
-                  <oas-date-picker data-i18n-attr='{"placeholder":"adv.foundedPh"}' placeholder="请选择日期"></oas-date-picker>
+                  <oas-date-picker portal="off" data-i18n-attr='{"placeholder":"adv.foundedPh"}' placeholder="请选择日期"></oas-date-picker>
                 </oas-form-item>
                 <oas-form-item label="员工规模" data-i18n-attr='{"label":"adv.staff"}'>
                   <oas-slider name="staff" min="0" max="5000" step="100" value="200" data-testid="adv-staff"></oas-slider>
@@ -57,10 +57,10 @@
             <oas-card class="adv-card" title="联系信息" data-i18n-attr='{"title":"adv.contact"}'>
               <div class="adv-grid">
                 <oas-form-item label="联系电话" data-i18n-attr='{"label":"adv.phone"}'>
-                  <oas-auto-complete name="phone" data-i18n-attr='{"placeholder":"adv.phonePh"}' placeholder="请输入联系电话"></oas-auto-complete>
+                  <oas-auto-complete portal="off" name="phone" data-i18n-attr='{"placeholder":"adv.phonePh"}' placeholder="请输入联系电话"></oas-auto-complete>
                 </oas-form-item>
                 <oas-form-item label="公司地址" data-i18n-attr='{"label":"adv.address"}'>
-                  <oas-cascader data-i18n-attr='{"placeholder":"adv.addressPh"}' placeholder="请选择地区"></oas-cascader>
+                  <oas-cascader portal="off" data-i18n-attr='{"placeholder":"adv.addressPh"}' placeholder="请选择地区"></oas-cascader>
                 </oas-form-item>
                 <oas-form-item label="邮政编码" data-i18n-attr='{"label":"adv.pinLabel"}'>
                   <oas-pin-input name="pin" length="4" data-testid="adv-pin"></oas-pin-input>
@@ -73,7 +73,7 @@
             <oas-card class="adv-card" title="业务信息" data-i18n-attr='{"title":"adv.biztitle"}'>
               <div class="adv-grid">
                 <oas-form-item label="主营类目" required data-i18n-attr='{"label":"adv.category"}'>
-                  <oas-combobox name="category" data-i18n-attr='{"placeholder":"adv.categoryPh"}' placeholder="请选择主营类目"></oas-combobox>
+                  <oas-combobox portal="off" name="category" data-i18n-attr='{"placeholder":"adv.categoryPh"}' placeholder="请选择主营类目"></oas-combobox>
                 </oas-form-item>
                 <oas-form-item label="店铺评分" data-i18n-attr='{"label":"adv.rating"}'>
                   <oas-rate name="rating" value="3" data-testid="adv-rating"></oas-rate>
@@ -82,7 +82,7 @@
                   <oas-dynamic-tags name="tags" data-i18n-attr='{"placeholder":"adv.tagsPh"}' placeholder="输入后回车添加" data-testid="adv-tags"></oas-dynamic-tags>
                 </oas-form-item>
                 <oas-form-item label="销售区域" data-i18n-attr='{"label":"adv.region"}'>
-                  <oas-tree-select data-i18n-attr='{"placeholder":"adv.regionPh"}' placeholder="请选择销售区域"></oas-tree-select>
+                  <oas-tree-select portal="off" data-i18n-attr='{"placeholder":"adv.regionPh"}' placeholder="请选择销售区域"></oas-tree-select>
                 </oas-form-item>
               </div>
             </oas-card>

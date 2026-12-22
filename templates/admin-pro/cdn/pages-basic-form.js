@@ -80,15 +80,15 @@ export function renderBasicForm(el) {
         <oas-form id="basic-form" rules='${rulesJSON()}'>
           <div class="form-grid form-grid--2col">
             <oas-input name="name" label="${t('basic.name')}" placeholder="${t('basic.name')}"></oas-input>
-            <oas-select name="category" label="${t('basic.category')}" options='${JSON.stringify(catOptions())}' placeholder="${t('basic.category')}"></oas-select>
-            <oas-select name="status" label="${t('basic.status')}" options='${JSON.stringify(statusOptions())}' placeholder="${t('basic.status')}"></oas-select>
+            <oas-select portal="off" name="category" label="${t('basic.category')}" options='${JSON.stringify(catOptions())}' placeholder="${t('basic.category')}"></oas-select>
+            <oas-select portal="off" name="status" label="${t('basic.status')}" options='${JSON.stringify(statusOptions())}' placeholder="${t('basic.status')}"></oas-select>
             <oas-input name="days" type="number" label="${t('basic.days')}"></oas-input>
             <oas-input name="budget" type="number" label="${t('basic.budget')}"></oas-input>
             <oas-input name="contact" label="${t('basic.contact')}" placeholder="${t('basic.contact')}"></oas-input>
             <oas-textarea name="desc" label="${t('basic.desc')}"></oas-textarea>
             <oas-switch name="notify" label="${t('basic.notify')}"></oas-switch>
-            <oas-date-picker name="due" label="${t('basic.days')}"></oas-date-picker>
-            <oas-upload name="file" label="${t('basic.contact')}"></oas-upload>
+            <oas-date-picker portal="off" name="due" label="${t('basic.days')}"></oas-date-picker>
+            <oas-upload portal="off" name="file" label="${t('basic.contact')}"></oas-upload>
           </div>
           <oas-space>
             <oas-button type="primary" data-action="submit">${t('basic.submit')}</oas-button>

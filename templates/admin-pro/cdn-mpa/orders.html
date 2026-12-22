@@ -25,7 +25,7 @@
         <button id="logout" class="icon-btn" type="button" data-i18n="header.logout">退出</button>
       </header>
       <oas-sider slot="sider">
-        <oas-sidebar id="nav" accordion active="./orders.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
+        <oas-sidebar portal="off" id="nav" accordion active="./orders.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
       </oas-sider>
       <div slot="content" id="view">
         <div class="page">
@@ -45,9 +45,9 @@
             <div class="orders-toolbar" slot="extra">
               <oas-input data-testid="orders-search" data-i18n-attr='{"placeholder":"orders.search"}' placeholder="搜索客户名称" clearable prefix-icon="search"></oas-input>
             </div>
-            <oas-tabs data-testid="orders-tabs" id="orders-tabs"></oas-tabs>
+            <oas-tabs portal="off" data-testid="orders-tabs" id="orders-tabs"></oas-tabs>
             <div class="table-wrap" id="orders-table-wrap">
-              <oas-table data-testid="orders-list" row-key="id" data-i18n-attr='{"empty-text":"orders.empty"}' empty-text="未找到匹配订单" pagination page-size="8"></oas-table>
+              <oas-table portal="off" data-testid="orders-list" row-key="id" data-i18n-attr='{"empty-text":"orders.empty"}' empty-text="未找到匹配订单" pagination page-size="8"></oas-table>
               <div class="empty-overlay" id="orders-empty" hidden>
                 <oas-empty data-i18n-attr='{"description":"orders.empty"}' description="未找到匹配订单"></oas-empty>
                 <oas-button id="orders-clear" type="primary" data-i18n="common.clearFilter">清除筛选</oas-button>
@@ -55,7 +55,7 @@
             </div>
           </oas-card>
 
-          <oas-drawer data-testid="order-drawer" data-i18n-attr='{"title":"orders.detailTitle"}' title="订单详情" placement="right" size="medium" no-footer>
+          <oas-drawer portal="off" data-testid="order-drawer" data-i18n-attr='{"title":"orders.detailTitle"}' title="订单详情" placement="right" size="medium" no-footer>
             <div class="order-detail">
               <div class="order-detail-head">
                 <div>

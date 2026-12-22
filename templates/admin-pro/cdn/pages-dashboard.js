@@ -140,10 +140,10 @@ export function renderDashboard(el) {
       <div class="chart-grid">
         <oas-card title="${t('dashboard.trendTitle')}">
           <oas-segmented id="trend-range" slot="extra" options='${JSON.stringify(SEGMENTED_OPTIONS())}' value="7"></oas-segmented>
-          <oas-chart id="chart-trend" class="chart" type="area" options='{"smooth":true,"gradient":true}' aria-label="${t('dashboard.trendTitle')}"></oas-chart>
+          <oas-chart portal="off" id="chart-trend" class="chart" type="area" options='{"smooth":true,"gradient":true}' aria-label="${t('dashboard.trendTitle')}"></oas-chart>
         </oas-card>
         <oas-card title="${t('dashboard.ordersTitle')}">
-          <oas-chart id="chart-orders" class="chart" type="donut" options='${JSON.stringify({ colors: DONUT_COLORS })}' aria-label="${t('dashboard.ordersTitle')}"></oas-chart>
+          <oas-chart portal="off" id="chart-orders" class="chart" type="donut" options='${JSON.stringify({ colors: DONUT_COLORS })}' aria-label="${t('dashboard.ordersTitle')}"></oas-chart>
           <div id="donut-legend-wrap">${donutLegendHtml(orderBreakdown(7))}</div>
         </oas-card>
       </div>
@@ -152,7 +152,7 @@ export function renderDashboard(el) {
           <button id="orders-view-all" class="link-btn" slot="extra">
             ${t('dashboard.viewAll')} <oas-icon name="chevron-right" size="12"></oas-icon>
           </button>
-          <oas-table
+          <oas-table portal="off"
             data-testid="orders-table"
             row-key="id"
             columns='${JSON.stringify([

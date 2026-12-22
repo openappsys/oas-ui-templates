@@ -110,7 +110,7 @@ export function renderAdvancedForm(el) {
               <oas-input name="creditCode" placeholder="${t('adv.creditCodePh')}"></oas-input>
             </oas-form-item>
             <oas-form-item label="${t('adv.founded')}">
-              <oas-date-picker placeholder="${t('adv.foundedPh')}"></oas-date-picker>
+              <oas-date-picker portal="off" placeholder="${t('adv.foundedPh')}"></oas-date-picker>
             </oas-form-item>
             <oas-form-item label="${t('adv.staff')}">
               <oas-slider name="staff" min="0" max="5000" step="100" value="200" data-testid="adv-staff"></oas-slider>
@@ -120,10 +120,10 @@ export function renderAdvancedForm(el) {
         <oas-card class="adv-card" title="${t('adv.contact')}">
           <div class="adv-grid">
             <oas-form-item label="${t('adv.phone')}">
-              <oas-auto-complete name="phone" placeholder="${t('adv.phonePh')}" options='${JSON.stringify(data.phones)}'></oas-auto-complete>
+              <oas-auto-complete portal="off" name="phone" placeholder="${t('adv.phonePh')}" options='${JSON.stringify(data.phones)}'></oas-auto-complete>
             </oas-form-item>
             <oas-form-item label="${t('adv.address')}">
-              <oas-cascader placeholder="${t('adv.addressPh')}" options='${JSON.stringify(data.regions)}'></oas-cascader>
+              <oas-cascader portal="off" placeholder="${t('adv.addressPh')}" options='${JSON.stringify(data.regions)}'></oas-cascader>
             </oas-form-item>
             <oas-form-item label="${t('adv.pinLabel')}">
               <oas-pin-input name="pin" length="4" data-testid="adv-pin"></oas-pin-input>
@@ -136,7 +136,7 @@ export function renderAdvancedForm(el) {
         <oas-card class="adv-card" title="${t('adv.biztitle')}">
           <div class="adv-grid">
             <oas-form-item label="${t('adv.category')}" required>
-              <oas-combobox name="category" placeholder="${t('adv.categoryPh')}" options='${JSON.stringify(catOptions())}'></oas-combobox>
+              <oas-combobox portal="off" name="category" placeholder="${t('adv.categoryPh')}" options='${JSON.stringify(catOptions())}'></oas-combobox>
             </oas-form-item>
             <oas-form-item label="${t('adv.rating')}">
               <oas-rate name="rating" value="3" data-testid="adv-rating"></oas-rate>
@@ -145,7 +145,7 @@ export function renderAdvancedForm(el) {
               <oas-dynamic-tags name="tags" placeholder="${t('adv.tagsPh')}" data-testid="adv-tags"></oas-dynamic-tags>
             </oas-form-item>
             <oas-form-item label="${t('adv.region')}">
-              <oas-tree-select placeholder="${t('adv.regionPh')}" options='${JSON.stringify(data.treeRegions)}'></oas-tree-select>
+              <oas-tree-select portal="off" placeholder="${t('adv.regionPh')}" options='${JSON.stringify(data.treeRegions)}'></oas-tree-select>
             </oas-form-item>
           </div>
         </oas-card>

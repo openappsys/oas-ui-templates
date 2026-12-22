@@ -64,9 +64,9 @@ export function renderLogs(el) {
       <div class="logs-stats" id="logs-stats"></div>
       <oas-card class="logs-card" title="${t('logs.cardTitle')}">
         <div class="logs-toolbar" slot="extra">
-          <oas-select data-testid="logs-level" placeholder="${t('logs.toolbar.level')}" clearable value="all"></oas-select>
+          <oas-select portal="off" data-testid="logs-level" placeholder="${t('logs.toolbar.level')}" clearable value="all"></oas-select>
           <oas-input data-testid="logs-keyword" placeholder="${t('logs.toolbar.keyword')}" clearable prefix-icon="search"></oas-input>
-          <oas-date-picker data-testid="logs-date" type="daterange" placeholder="${t('logs.toolbar.dateRange')}"></oas-date-picker>
+          <oas-date-picker portal="off" data-testid="logs-date" type="daterange" placeholder="${t('logs.toolbar.dateRange')}"></oas-date-picker>
           <oas-button data-testid="logs-export" type="primary" icon="download">${t('logs.export')}</oas-button>
         </div>
         <div class="logs-main">
@@ -90,7 +90,7 @@ export function renderLogs(el) {
           </div>
         </div>
       </oas-card>
-      <oas-modal data-testid="logs-detail" id="logs-detail" title="${t('logs.detailTitle')}" no-footer>
+      <oas-modal portal="off" data-testid="logs-detail" id="logs-detail" title="${t('logs.detailTitle')}" no-footer>
         <div class="logs-detail-body" id="logs-detail-body"></div>
       </oas-modal>
     </div>`

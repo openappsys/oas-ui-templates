@@ -86,7 +86,7 @@ export function renderForm(el) {
           </div>
           <div class="form-field">
             <label class="form-label" for="form-date">${t('form.label.expectDate')}</label>
-            <oas-date-picker id="form-date" data-testid="form-date"></oas-date-picker>
+            <oas-date-picker portal="off" id="form-date" data-testid="form-date"></oas-date-picker>
           </div>
         </div>
         <div class="form-step" data-testid="form-step3" data-index="2" hidden>

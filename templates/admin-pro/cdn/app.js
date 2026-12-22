@@ -50,7 +50,7 @@ function renderLogin() {
         <h1>${t('login.title')}</h1>
         <p class="sub">${t('login.subtitle')}</p>
         <oas-input data-testid="login-name" placeholder="${t('login.namePh')}"></oas-input>
-        <oas-select data-testid="login-role" value="admin" options='${JSON.stringify([
+        <oas-select portal="off" data-testid="login-role" value="admin" options='${JSON.stringify([
           { label: t('users.role.admin'), value: 'admin' },
           { label: t('profile.roleViewer'), value: 'viewer' },
         ])}'></oas-select>
@@ -119,16 +119,16 @@ function renderShell() {
       ${menuCfg.position !== 'top' && menuCfg.position !== 'top-head' ? (menuCfg.style === 'sidebar' ? `<oas-sider slot="sider">${menuHTML(true)}</oas-sider>` : `<div slot="sider" class="nav-sider">${menuHTML(true)}</div>`) : ''}
       <div slot="content" class="content-col">
         <div class="tabs-bar">
-          <oas-tabs id="page-tabs" data-testid="page-tabs" type="card" hide-content context-menu></oas-tabs>
+          <oas-tabs portal="off" id="page-tabs" data-testid="page-tabs" type="card" hide-content context-menu></oas-tabs>
         </div>
         <div class="crumbs-bar" hidden>
-          <oas-breadcrumb id="crumbs" data-testid="crumbs"></oas-breadcrumb>
+          <oas-breadcrumb portal="off" id="crumbs" data-testid="crumbs"></oas-breadcrumb>
         </div>
         <div id="view"></div>
       </div>
     </oas-layout>
-    <oas-command id="command" hotkey="false"></oas-command>
-    <oas-drawer id="notif-drawer" title="${t('header.notification')}" placement="right" size="medium" no-footer>
+    <oas-command portal="off" id="command" hotkey="false"></oas-command>
+    <oas-drawer portal="off" id="notif-drawer" title="${t('header.notification')}" placement="right" size="medium" no-footer>
       <div class="notif-content">
         <div id="notif-list" class="notif-list"></div>
         <div class="notif-foot">
@@ -218,10 +218,10 @@ function navItemsJson(activePath) {
 function menuHTML(vertical) {
   const items = navItemsJson()
   if (menuCfg.style === 'menubar')
-    return `<oas-menubar id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${items}'></oas-menubar>`
+    return `<oas-menubar portal="off" id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${items}'></oas-menubar>`
   if (menuCfg.style === 'navigation')
-    return `<oas-navigation-menu id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${items}'></oas-navigation-menu>`
-  return `<oas-sidebar id="nav"${readSidebarAccordion() ? ' accordion' : ''}></oas-sidebar>`
+    return `<oas-navigation-menu portal="off" id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${items}'></oas-navigation-menu>`
+  return `<oas-sidebar portal="off" id="nav"${readSidebarAccordion() ? ' accordion' : ''}></oas-sidebar>`
 }
 
 /** ☰ 悬浮菜单面板：menubar/navigation 形态窄屏兜底（vanilla toggleMenuPopover 同语义） */
@@ -236,8 +236,8 @@ function toggleMenuPopover() {
   const isMenuBar = menuCfg.style === 'menubar'
   const items = navItemsJson()
   popover.innerHTML = isMenuBar
-    ? `<oas-menubar id="nav-popover" orientation="vertical" trigger="click" items='${items}'></oas-menubar>`
-    : `<oas-navigation-menu id="nav-popover" orientation="vertical" items='${items}'></oas-navigation-menu>`
+    ? `<oas-menubar portal="off" id="nav-popover" orientation="vertical" trigger="click" items='${items}'></oas-menubar>`
+    : `<oas-navigation-menu portal="off" id="nav-popover" orientation="vertical" items='${items}'></oas-navigation-menu>`
   const nav = popover.firstElementChild
   nav.addEventListener('oas-select', (e) => {
     const value = e.detail?.value

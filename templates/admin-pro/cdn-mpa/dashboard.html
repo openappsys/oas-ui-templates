@@ -26,7 +26,7 @@
         <button id="logout" class="icon-btn" type="button" data-i18n="header.logout">退出</button>
       </header>
       <oas-sider slot="sider">
-        <oas-sidebar id="nav" accordion active="./dashboard.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
+        <oas-sidebar portal="off" id="nav" accordion active="./dashboard.html" items='[{"label":"总览","value":"nav.group.overview","icon":"eye","children":[{"label":"仪表盘","value":"./dashboard.html","icon":"star"},{"label":"数据看板","value":"./data-board.html","icon":"eye"}]},{"label":"业务","value":"nav.group.business","icon":"organization","children":[{"label":"订单管理","value":"./orders.html","icon":"calendar"},{"label":"商品管理","value":"./products.html","icon":"edit"},{"label":"用户管理","value":"./users.html","icon":"user"}]},{"label":"系统","value":"nav.group.system","icon":"gear","children":[{"label":"角色管理","value":"./roles.html","icon":"star-filled"},{"label":"权限管理","value":"./menus.html","icon":"lock"},{"label":"部门管理","value":"./dept.html","icon":"organization"},{"label":"商品分类","value":"./category.html","icon":"tree"},{"label":"字典管理","value":"./dict.html","icon":"search"},{"label":"日志中心","value":"./logs.html","icon":"clock"},{"label":"设置中心","value":"./settings.html","icon":"filter"}]},{"label":"示例","value":"nav.group.demo","icon":"menu","children":[{"label":"无权访问","value":"./forbidden.html","icon":"warning"},{"label":"页面不存在","value":"./not-found.html","icon":"search"},{"label":"页面加载失败","value":"./500.html","icon":"error"},{"label":"基础表单","value":"./basic-form.html","icon":"form"},{"label":"高级表单","value":"./advanced-form.html","icon":"menu"}]}]'></oas-sidebar>
       </oas-sider>
       <div slot="content" id="view">
         <div class="page">
@@ -53,10 +53,10 @@
           <div class="chart-grid">
             <oas-card title="访问趋势" data-i18n-attr='{"title":"dashboard.trendTitle"}'>
               <oas-segmented id="trend-range" slot="extra"></oas-segmented>
-              <oas-chart id="chart-trend" class="chart" type="area" options='{"smooth":true,"gradient":true}' aria-label="访问趋势" data-i18n-attr='{"aria-label":"dashboard.trendTitle"}'></oas-chart>
+              <oas-chart portal="off" id="chart-trend" class="chart" type="area" options='{"smooth":true,"gradient":true}' aria-label="访问趋势" data-i18n-attr='{"aria-label":"dashboard.trendTitle"}'></oas-chart>
             </oas-card>
             <oas-card title="订单构成" data-i18n-attr='{"title":"dashboard.ordersTitle"}'>
-              <oas-chart id="chart-orders" class="chart" type="donut" options='{"colors":["var(--oas-color-success)","var(--oas-color-primary)","var(--oas-color-warning)","var(--oas-color-danger)"]}' aria-label="订单构成" data-i18n-attr='{"aria-label":"dashboard.ordersTitle"}'></oas-chart>
+              <oas-chart portal="off" id="chart-orders" class="chart" type="donut" options='{"colors":["var(--oas-color-success)","var(--oas-color-primary)","var(--oas-color-warning)","var(--oas-color-danger)"]}' aria-label="订单构成" data-i18n-attr='{"aria-label":"dashboard.ordersTitle"}'></oas-chart>
               <div id="donut-legend-wrap"></div>
             </oas-card>
           </div>
@@ -65,7 +65,7 @@
               <button id="orders-view-all" class="link-btn" slot="extra">
                 <span data-i18n="dashboard.viewAll">查看全部</span> <oas-icon name="chevron-right" size="12"></oas-icon>
               </button>
-              <oas-table data-testid="orders-table" row-key="id" data="[]"></oas-table>
+              <oas-table portal="off" data-testid="orders-table" row-key="id" data="[]"></oas-table>
             </oas-card>
             <oas-card title="热销商品 Top5" data-i18n-attr='{"title":"dashboard.topProducts"}'>
               <a class="link-btn" href="./products.html" slot="extra">

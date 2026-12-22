@@ -776,7 +776,7 @@ function Workspace({
       for (const l of i.labels ?? []) counter.set(l, (counter.get(l) ?? 0) + 1)
     }
     return [...labelSet].sort().map((l) => ({ label: `${l} (${counter.get(l) ?? 0})`, value: l }))
-  }, [issues, labelSet, lang])
+  }, [issues, labelSet])
 
   const setF = useCallback(<K extends keyof Filters>(k: K, v: Filters[K]) => {
     setFilters((prev) => ({ ...prev, [k]: v }))
@@ -1719,7 +1719,6 @@ function Workspace({
           currentUser={currentUser}
           commentModeDefault={commentModeDefault ?? 'thread'}
           onClose={() => setSelectedId(null)}
-          onModeChange={(m) => void membersRepo.update(currentUser, { commentMode: m })}
           can={can}
           onDeleted={(issue) => showUndo([issue.id], issue.key)}
         />
