@@ -97,7 +97,8 @@ export function DashboardView({
   }))
   // 环形图 4 色调色板循环会让「已完成/已取消」错色：按 series 顺序显式给每段状态色
   const statusChartOptions = useMemo(
-    () => ({ colors: states.map((s) => workflowStateColor(s)) }),
+    // label: true——donut 外置「值 (xx%)」标签；value 是真实计数，原生文案恰当无需 formatter
+    () => ({ colors: states.map((s) => workflowStateColor(s)), label: true }),
     [states],
   )
   // 核心三卡（待办/进行/已完成）按类别聚合：自定义同类状态并入内置统计口径
@@ -253,7 +254,7 @@ export function DashboardView({
           <Chart
             type="bar"
             data={toChartData(t('chartAssignee'), topAssignees ?? [])}
-            options={{ tooltip: true }}
+            options={{ tooltip: true, label: true }}
             testid="chart-assignee"
             label={t('chartAssigneeAria')}
           />
@@ -307,6 +308,7 @@ export function DashboardView({
             <Chart
               type="bar"
               data={toChartData(t('chartVelocity'), velocity)}
+              options={{ label: true }}
               testid="chart-velocity"
               label={t('chartVelocityAria')}
             />

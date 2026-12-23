@@ -854,6 +854,30 @@ test('shots dark', async ({ page }) => {
   console.log('shots dark done')
 })
 
+test('shots dashboard charts', async ({ page }) => {
+  test.setTimeout(120_000)
+  await openApp(page)
+  await setView(page, 'dashboard')
+  await expect(page.getByTestId('dashboard')).toBeVisible()
+  // 等图表 data 装载 + 常驻标签渲染（options.label，smoke 同款 shadow 穿透口径）
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          const el = document.querySelector('[data-testid=chart-status]')
+          return (el?.shadowRoot?.querySelectorAll('.data-label').length ?? 0) > 0 ? 1 : 0
+        }),
+      { timeout: 15_000 },
+    )
+    .toBe(1)
+  await page.waitForTimeout(800)
+  await page.screenshot({ path: 'shots/pm-dashboard-charts.png', fullPage: true })
+  // velocity 图在 app shell 内部滚动区底部，fullPage 截不到——元素级补拍
+  const velocity = page.getByTestId('chart-velocity')
+  await velocity.scrollIntoViewIfNeeded()
+  await velocity.screenshot({ path: 'shots/pm-dashboard-velocity.png' })
+})
+
 test('shots all projects', async ({ page }) => {
   test.setTimeout(240_000)
   await openApp(page)

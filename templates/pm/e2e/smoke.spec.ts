@@ -499,6 +499,10 @@ test('M10 仪表盘：统计卡 + 图表数据', async ({ page }) => {
       { timeout: 10_000 },
     )
     .toBe(1)
+  // 常驻数据标签（options.label）：donut 外置「值 (xx%)」+ bar 柱顶标签可见。
+  // 扇区/柱数随 seed 数据动态（状态数/成员数），不做计数断言只验存在
+  await expect(page.locator('[data-testid="chart-status"] .data-label').first()).toBeVisible()
+  await expect(page.locator('[data-testid="chart-assignee"] .data-label').first()).toBeVisible()
   // 趋势轴几何断言：上游 92bdce4b 起端点仅在**真正越出 viewBox** 时内对齐（text-anchor:start/end），
   // 未越界则无 inline style——方向不再可预知，改按真实包围盒断言「不越界 + 不叠字」
   const readTrendLabels = () =>

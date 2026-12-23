@@ -25,7 +25,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm exec vite --port 5880 --strictPort',
+    // --bypass-lock：vite 8.4 项目级 command-lock 把用户自开的 dev server 误判为冲突
+    // （e2e 用独立 5880 端口，与用户 dev 并行是常态）
+    command: 'pnpm exec vite --port 5880 --strictPort --bypass-lock',
     url: 'http://localhost:5880',
     // 不复用已有 server：复用的 server 可能持有重建前的模块缓存（上游 dist 重建后应用无法启动，
     // 表现为 pm-toolbar 缺失 + seed 等待超时）。端口被占时快速失败优于静默跑到超时。

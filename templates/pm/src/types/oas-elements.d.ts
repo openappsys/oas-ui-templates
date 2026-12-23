@@ -151,8 +151,6 @@ declare module 'react' {
       'oas-kanban': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
         /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
         portal?: string
-        /** 浮层挂载开关：off 回退原位渲染（上游默认 portal="on"） */
-        portal?: string
         /** 列折叠 opt-in（2.6.8）：在场布尔，列头出现折叠钮 */
         collapsible?: string
         /** 宿主受控折叠集合（JSON 字符串数组，列 key） */
