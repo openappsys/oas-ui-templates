@@ -124,7 +124,7 @@ function menuHTML(vertical: boolean, activePath: string): string {
     return `<oas-menubar portal="off" id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${groupMenuItems(activePath, false)}'></oas-menubar>`
   }
   if (style === 'navigation') {
-    return `<oas-navigation-menu id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${groupMenuItems(activePath, true)}'></oas-navigation-menu>`
+    return `<oas-navigation-menu portal="off" id="nav" orientation="${vertical ? 'vertical' : 'horizontal'}" items='${groupMenuItems(activePath, true)}'></oas-navigation-menu>`
   }
   const collapsed = readSidebarCollapsed()
   const accordion = readSidebarAccordion() ? ' accordion' : ''
@@ -353,7 +353,7 @@ export function mountApp(root: HTMLElement): void {
     const items = groupMenuItems(currentPath(), !isMenuBar)
     menuPopover.innerHTML = isMenuBar
       ? `<oas-menubar portal="off" id="nav-popover" orientation="vertical" trigger="click" items='${items}'></oas-menubar>`
-      : `<oas-navigation-menu id="nav-popover" orientation="vertical" items='${items}'></oas-navigation-menu>`
+      : `<oas-navigation-menu portal="off" id="nav-popover" orientation="vertical" items='${items}'></oas-navigation-menu>`
     const nav = popoverNav()
     nav.addEventListener('oas-select', (e) => {
       const value = (e as CustomEvent<{ value: string }>).detail.value
