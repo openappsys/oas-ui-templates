@@ -14,9 +14,9 @@
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@oas-ui/i18n": "^2.7.2",
-    "@oas-ui/theme": "^2.7.2",
-    "@oas-ui/ui": "^2.7.2",
+    "@oas-ui/i18n": "^2.7.3",
+    "@oas-ui/theme": "^2.7.3",
+    "@oas-ui/ui": "^2.7.3",
     "@playwright/test": "^1.66.1"
   }
 }

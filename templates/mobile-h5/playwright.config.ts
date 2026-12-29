@@ -14,7 +14,8 @@ export default defineConfig({
     hasTouch: true,
   },
   webServer: {
-    command: 'pnpm exec vite --port 5877 --strictPort',
+    // --bypass-lock：vite 8.4 项目级 command-lock 把用户自开 dev server 误判为冲突（e2e 独立端口并行）
+    command: 'pnpm exec vite --port 5877 --strictPort --bypass-lock',
     url: 'http://localhost:5877',
     reuseExistingServer: false,
   },
