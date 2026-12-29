@@ -134,7 +134,6 @@
         /* 排版 token（weight-hierarchy：700/600/500/400） */
         --oas-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
         --oas-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-        --oas-fs-eyebrow: 12px;
         --oas-fs-label: 12.5px;
         --oas-fs-body: 15px;
         --oas-fs-lede: 17px;
@@ -246,18 +245,6 @@
         display: grid; grid-template-columns: 1.05fr 1fr;
         gap: var(--oas-sp-7); align-items: center;
         padding: var(--oas-sp-6) 0 var(--oas-sp-8);
-      }
-      .hero-eyebrow {
-        display: inline-flex; align-items: center; gap: 8px;
-        font-size: var(--oas-fs-eyebrow); font-weight: 500; letter-spacing: .02em;
-        color: var(--oas-primary-soft);
-        background: rgba(11,108,255,.07); border: 1px solid rgba(11,108,255,.25);
-        padding: 5px 12px; border-radius: 999px;
-        margin-bottom: var(--oas-sp-5);
-      }
-      .hero-eyebrow::before {
-        content: ""; width: 6px; height: 6px; border-radius: 50%;
-        background: var(--oas-success-soft); box-shadow: 0 0 8px var(--oas-success-soft);
       }
       .hero h1 {
         margin: 0 0 var(--oas-sp-5);
@@ -429,7 +416,7 @@
       /* ===== Responsive ===== */
       @media print {
         /* 渐显动画依赖 IntersectionObserver，打印/无 JS 环境下视口外卡片会保持透明 */
-        .f-card, .anchor, .hero-eyebrow, section { opacity: 1 !important; transform: none !important; }
+        .f-card, .anchor, section { opacity: 1 !important; transform: none !important; }
       }
       @media (max-width: 1020px) {
         .hero { grid-template-columns: 1fr; gap: var(--oas-sp-6); padding-bottom: var(--oas-sp-7); }
@@ -513,7 +500,6 @@
     <div class="wrap">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-left">
-          <span class="hero-eyebrow" data-i18n="hero.eyebrow">Official templates · for oas-ui</span>
           <h1 id="hero-title"><span class="brand" data-i18n="hero.title">oas-ui</span> <span data-i18n="hero.title2">official template collection</span></h1>
           <p class="lede" data-i18n="hero.lede">面向 <strong>oas-ui</strong> Web Components 组件库的官方后台模板（组件库零框架依赖）。TypeScript + Vite · 原生 / React / Vue / Svelte 全覆盖，<strong>拉下来就能跑</strong>。</p>
           <div class="anchor-strip" aria-label="at-a-glance">
@@ -1042,7 +1028,6 @@
           "nav.docs": "组件文档",
            "nav.theme": "切换主题",
           "nav.github": "GitHub",
-          "hero.eyebrow": "官方模板集合 · for oas-ui",
           "hero.title": "oas-ui",
           "hero.title2": "官方模板集合",
           "hero.lede": "面向 <strong>oas-ui</strong> Web Components 组件库的官方后台模板（组件库零框架依赖）。TypeScript + Vite · 原生 / React / Vue / Svelte 全覆盖，<strong>拉下来就能跑</strong>。",
@@ -1113,7 +1098,6 @@
           "nav.docs": "Docs",
            "nav.theme": "Toggle theme",
           "nav.github": "GitHub",
-          "hero.eyebrow": "Official templates · for oas-ui",
           "hero.title": "oas-ui",
           "hero.title2": "official template collection",
           "hero.lede": "Official admin templates for the <strong>oas-ui</strong> Web Components library. Framework-agnostic core · TypeScript + Vite · vanilla, React, Vue and Svelte covered. <strong>Pull, run, ship.</strong>",
