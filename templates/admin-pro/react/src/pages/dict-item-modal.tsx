@@ -52,7 +52,6 @@ export function DictItemModal({ open, editing, onClose, onSubmit }: DictItemModa
     labelRef.current?.setAttribute('value', editing?.label ?? '')
     valueRef.current?.setAttribute('value', editing?.value ?? '')
     sortRef.current?.setAttribute('value', editing ? String(editing.sort) : '')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editing])
 
   // panel 内原生 click 例外直绑（取消=关闭；保存=触发内部原生 form 提交）

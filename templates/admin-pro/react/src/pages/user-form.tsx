@@ -64,7 +64,6 @@ export function UserForm({ open, editingId, editing, roles, onClose, onSaved }: 
       editing?.roleId != null ? String(editing.roleId) : String(roles[0]?.id ?? ''),
     )
     statusRef.current?.setAttribute('value', editing?.status ?? 'active')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editing, roles])
 
   // panel 内原生 click 例外直绑：取消=关闭；保存=触发内部原生 form 提交

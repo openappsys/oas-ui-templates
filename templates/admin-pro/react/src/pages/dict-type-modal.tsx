@@ -49,7 +49,6 @@ export function DictTypeModal({ open, editing, onClose, onSubmit }: DictTypeModa
     if (!open) return
     nameRef.current?.setAttribute('value', editing?.name ?? '')
     codeRef.current?.setAttribute('value', editing?.code ?? '')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editing])
 
   // panel 内原生 click 例外直绑（取消=关闭；保存=触发内部原生 form 提交）
